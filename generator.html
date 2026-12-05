@@ -6,21 +6,18 @@
   <title>Generator Tautan — LuvHub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-canvas: #0d0e11;
-      --bg-surface: #14161a;
-      --bg-subtle: #1b1e24;
-      --border-hairline: #252830;
-      --border-strong: #323640;
-      --text-primary: #f1f3f5;
-      --text-secondary: #98a0ad;
-      --text-muted: #646b77;
-      --brand-blue: #2563eb;
-      --brand-blue-hover: #1d4ed8;
-      --radius-sm: 6px;
-      --radius-md: 10px;
+      --bg: #0b0c0e;
+      --surface-subtle: #131519;
+      --border: #1e2026;
+      --border-control: #2a2d36;
+      --text-primary: #f4f5f7;
+      --text-secondary: #9aa0ab;
+      --text-tertiary: #636975;
+      --accent-blue: #2563eb;
+      --accent-blue-hover: #1d4ed8;
     }
 
     *, *::before, *::after {
@@ -31,98 +28,81 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-canvas);
+      background-color: var(--bg);
       color: var(--text-primary);
-      line-height: 1.5;
+      line-height: 1.55;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 0 16px;
+      padding: 0 20px;
     }
 
-    .layout-container {
+    .container {
       width: 100%;
-      max-width: 600px;
+      max-width: 560px;
     }
 
-    .site-header {
+    header {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: space-between;
-      padding: 20px 0;
-      border-bottom: 1px solid var(--border-hairline);
+      padding: 28px 0 24px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .brand-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text-primary);
-    }
-
-    .brand-mark {
-      width: 28px;
-      height: 28px;
-      background-color: var(--brand-blue);
-      border-radius: var(--radius-sm);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .brand-name {
-      font-size: 16px;
+    .wordmark {
+      font-size: 17px;
       font-weight: 600;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      text-decoration: none;
     }
 
-    .domain-tag {
+    .host-domain {
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
-      color: var(--text-muted);
+      color: var(--text-tertiary);
     }
 
-    .panel {
-      margin-top: 28px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-hairline);
-      border-radius: var(--radius-md);
-      padding: 24px;
+    main {
+      padding: 40px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
     }
 
-    .panel-title {
-      font-size: 16px;
+    .page-title {
+      font-size: 20px;
       font-weight: 600;
+      letter-spacing: -0.02em;
       margin-bottom: 4px;
     }
 
-    .panel-desc {
+    .page-desc {
       font-size: 13px;
       color: var(--text-secondary);
-      margin-bottom: 20px;
     }
 
-    .field-group {
-      margin-bottom: 16px;
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .field-label {
-      display: block;
-      font-size: 12px;
+    label {
+      font-size: 13px;
       font-weight: 500;
       color: var(--text-secondary);
-      margin-bottom: 6px;
     }
 
-    .text-input {
+    input {
       width: 100%;
       height: 42px;
       padding: 0 12px;
-      background-color: var(--bg-subtle);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-control);
+      border-radius: 6px;
       color: var(--text-primary);
       font-family: 'JetBrains Mono', monospace;
       font-size: 13px;
@@ -130,136 +110,126 @@
       transition: border-color 0.15s ease;
     }
 
-    .text-input:focus {
-      border-color: var(--brand-blue);
+    input:focus {
+      border-color: var(--accent-blue);
     }
 
-    .text-input[readonly] {
+    input[readonly] {
       color: var(--text-secondary);
-      background-color: var(--bg-canvas);
-      border-color: var(--border-hairline);
+      border-color: var(--border);
     }
 
-    .button-row {
+    .actions {
       display: flex;
       gap: 10px;
-      margin-top: 20px;
     }
 
-    .btn {
+    button {
       height: 42px;
       padding: 0 16px;
-      border-radius: var(--radius-sm);
+      border-radius: 6px;
       font-family: inherit;
       font-size: 14px;
       font-weight: 500;
       cursor: pointer;
       border: 1px solid transparent;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      transition: background-color 0.15s ease;
     }
 
     .btn-primary {
       flex: 2;
-      background-color: var(--brand-blue);
+      background-color: var(--accent-blue);
       color: #ffffff;
     }
 
     .btn-primary:hover {
-      background-color: var(--brand-blue-hover);
+      background-color: var(--accent-blue-hover);
     }
 
     .btn-secondary {
       flex: 1;
-      background-color: var(--bg-subtle);
-      border-color: var(--border-strong);
+      background-color: var(--surface-subtle);
+      border-color: var(--border-control);
       color: var(--text-primary);
     }
 
     .btn-secondary:hover {
-      background-color: #232730;
+      background-color: #191c22;
     }
 
-    .feedback-msg {
-      margin-top: 12px;
+    .status-msg {
       font-size: 12px;
-      color: var(--text-muted);
+      color: var(--text-tertiary);
       min-height: 18px;
     }
 
     @media (max-width: 480px) {
-      .panel { padding: 18px 16px; }
-      .button-row { flex-direction: column; }
-      .btn { width: 100%; }
+      .actions {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
 <body>
-  <div class="layout-container">
-    <header class="site-header">
-      <a href="https://luvhub.my.id" class="brand-link">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <path d="M6 4V18H18" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
-            <circle cx="16.5" cy="7.5" r="2.5" fill="#FFFFFF"/>
-          </svg>
-        </div>
-        <span class="brand-name">LuvHub</span>
-      </a>
-      <span class="domain-tag">luvhub.my.id</span>
+  <div class="container">
+    <header>
+      <a href="https://luvhub.my.id" class="wordmark">LuvHub</a>
+      <span class="host-domain">luvhub.my.id</span>
     </header>
 
-    <main class="panel">
-      <h1 class="panel-title">Safelink Generator</h1>
-      <p class="panel-desc">Konversi tautan penyimpanan eksternal ke halaman gerbang unduhan LuvHub.</p>
-
-      <div class="field-group">
-        <label class="field-label" for="rawUrl">Tautan Asli (MediaFire, Google Drive, dll.)</label>
-        <input type="url" id="rawUrl" class="text-input" placeholder="https://www.mediafire.com/file/...">
+    <main>
+      <div>
+        <h1 class="page-title">Generator tautan</h1>
+        <p class="page-desc">Ubah tautan penyimpanan langsung menjadi tautan unduhan LuvHub.</p>
       </div>
 
-      <div class="field-group">
-        <label class="field-label" for="resultUrl">Hasil Tautan LuvHub</label>
-        <input type="text" id="resultUrl" class="text-input" readonly placeholder="https://luvhub.my.id/download.html?url=...">
+      <div class="field">
+        <label for="rawUrl">Tautan penyimpanan asli</label>
+        <input type="url" id="rawUrl" placeholder="https://www.mediafire.com/file/...">
       </div>
 
-      <div class="button-row">
-        <button type="button" class="btn btn-primary" onclick="generateLink()">Buat Tautan</button>
-        <button type="button" class="btn btn-secondary" onclick="copyLink()">Salin</button>
+      <div class="field">
+        <label for="resultUrl">Tautan unduhan LuvHub</label>
+        <input type="text" id="resultUrl" readonly placeholder="https://luvhub.my.id/download.html?url=...">
       </div>
 
-      <p class="feedback-msg" id="feedbackMsg"></p>
+      <div class="actions">
+        <button type="button" class="btn-primary" onclick="generateLink()">Buat tautan</button>
+        <button type="button" class="btn-secondary" onclick="copyLink()">Salin tautan</button>
+      </div>
+
+      <p class="status-msg" id="statusMsg"></p>
     </main>
   </div>
 
   <script>
     function generateLink() {
-      const rawInput = document.getElementById('rawUrl').value.trim();
-      const resultInput = document.getElementById('resultUrl');
-      const feedback = document.getElementById('feedbackMsg');
+      const raw = document.getElementById('rawUrl').value.trim();
+      const result = document.getElementById('resultUrl');
+      const status = document.getElementById('statusMsg');
 
-      if (!rawInput) {
-        feedback.textContent = 'Masukkan tautan tujuan terlebih dahulu.';
+      if (!raw) {
+        status.textContent = 'Masukkan tautan tujuan terlebih dahulu.';
         return;
       }
 
       try {
-        new URL(rawInput);
-        const encoded = btoa(rawInput);
-        resultInput.value = `https://luvhub.my.id/download.html?url=${encoded}`;
-        feedback.textContent = 'Tautan siap dibagikan.';
+        new URL(raw);
+        result.value = `https://luvhub.my.id/download.html?url=${btoa(raw)}`;
+        status.textContent = 'Tautan siap digunakan.';
       } catch (e) {
-        feedback.textContent = 'Format URL tidak valid. Pastikan diawali dengan https://';
+        status.textContent = 'Format URL tidak valid. Pastikan diawali https://';
       }
     }
 
     function copyLink() {
-      const resultInput = document.getElementById('resultUrl');
-      const feedback = document.getElementById('feedbackMsg');
-      if (!resultInput.value) return;
+      const result = document.getElementById('resultUrl');
+      const status = document.getElementById('statusMsg');
+      if (!result.value) return;
 
-      resultInput.select();
-      navigator.clipboard.writeText(resultInput.value).then(() => {
-        feedback.textContent = 'Tautan disalin ke papan klip.';
+      result.select();
+      navigator.clipboard.writeText(result.value).then(() => {
+        status.textContent = 'Tautan disalin ke papan klip.';
       });
     }
   </script>

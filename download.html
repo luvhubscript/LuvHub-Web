@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Unduhan — LuvHub</title>
+  <title>Unduhan - LuvHub</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
@@ -183,13 +183,13 @@
       color: var(--text-tertiary);
     }
 
-    /* Catatan Unduhan */
+    /* Catatan Unduhan: Standard Unordered List */
     .notes-section {
       padding-top: 28px;
       border-top: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 12px;
     }
 
     .notes-title {
@@ -199,23 +199,17 @@
     }
 
     .notes-list {
-      list-style: none;
+      list-style-type: disc;
+      padding-left: 18px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
       font-size: 13px;
+      line-height: 1.6;
       color: var(--text-secondary);
     }
 
-    .notes-list li {
-      padding-left: 14px;
-      position: relative;
-    }
-
-    .notes-list li::before {
-      content: "—";
-      position: absolute;
-      left: 0;
+    .notes-list li::marker {
       color: var(--text-tertiary);
     }
 
@@ -253,7 +247,7 @@
       <section class="file-header">
         <p class="status-text" id="statusText">Memverifikasi tautan</p>
         <h1 class="file-name" id="fileName">Memuat informasi berkas</h1>
-        <p class="file-meta" id="fileMeta">Sumber penyimpanan: —</p>
+        <p class="file-meta" id="fileMeta">Sumber penyimpanan: sedang memeriksa</p>
       </section>
 
       <section class="ad-region" aria-label="Iklan">

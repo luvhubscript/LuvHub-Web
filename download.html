@@ -75,7 +75,7 @@
       color: var(--text-tertiary);
     }
 
-    /* Main Content: Open Layout Tanpa Card */
+    /* Main Content: Open Layout */
     main {
       padding: 40px 0;
       display: flex;
@@ -114,7 +114,7 @@
       color: var(--text-tertiary);
     }
 
-    /* Slot Iklan: Terintegrasi Bersih */
+    /* Slot Iklan */
     .ad-region {
       display: flex;
       flex-direction: column;
@@ -291,8 +291,10 @@
 
   <script>
     (function () {
+      const SECRET_KEY = "LuvHub2026";
       const params = new URLSearchParams(window.location.search);
-      const encodedUrl = params.get('url');
+      const tokenId = params.get('id');
+      const legacyUrl = params.get('url');
 
       const statusText = document.getElementById('statusText');
       const fileName = document.getElementById('fileName');
@@ -303,6 +305,23 @@
 
       let secondsLeft = 10;
 
+      function decryptToken(token) {
+        let b64 = token.replace(/-/g, '+').replace(/_/g, '/');
+        while (b64.length % 4) b64 += '=';
+        const decoded = atob(b64);
+
+        const salt = decoded.substring(0, 4);
+        const payload = decoded.substring(4);
+        const fullKey = SECRET_KEY + salt;
+
+        let original = '';
+        for (let i = 0; i < payload.length; i++) {
+          const charCode = payload.charCodeAt(i) ^ fullKey.charCodeAt(i % fullKey.length);
+          original += String.fromCharCode(charCode);
+        }
+        return original;
+      }
+
       function showError(title, detail) {
         statusText.classList.add('is-error');
         statusText.textContent = 'Tautan tidak valid';
@@ -312,14 +331,14 @@
         actionHint.textContent = detail;
       }
 
-      if (!encodedUrl) {
+      if (!tokenId && !legacyUrl) {
         showError('Parameter tautan kosong', 'Periksa kembali tautan yang Anda buka dari LuvHub.');
         return;
       }
 
       let destination = '';
       try {
-        destination = atob(encodedUrl).trim();
+        destination = tokenId ? decryptToken(tokenId).trim() : atob(legacyUrl).trim();
         const parsed = new URL(destination);
         if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
           throw new Error('Protokol tidak valid');

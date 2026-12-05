@@ -3,389 +3,488 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LuvHub Download Gateway</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <title>Unduhan — LuvHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-base: #111215;
-      --bg-card: #1a1c20;
-      --bg-elevated: #23262b;
-      --border-subtle: #2e3238;
-      --text-primary: #f3f4f6;
-      --text-secondary: #9ca3af;
-      --accent: #6366f1;
-      --accent-hover: #4f46e5;
-      --success: #10b981;
+      --bg-canvas: #0d0e11;
+      --bg-surface: #14161a;
+      --bg-subtle: #1b1e24;
+      --border-hairline: #252830;
+      --border-strong: #323640;
+      --text-primary: #f1f3f5;
+      --text-secondary: #98a0ad;
+      --text-muted: #646b77;
+      --brand-blue: #2563eb;
+      --brand-blue-hover: #1d4ed8;
+      --status-verified: #16a34a;
+      --status-error: #dc2626;
+      --radius-sm: 6px;
+      --radius-md: 10px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
 
     body {
-      font-family: 'Inter', -apple-system, sans-serif;
-      background-color: var(--bg-base);
-      background-image: radial-gradient(circle at 50% 0%, #22252a 0%, #111215 65%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
       color: var(--text-primary);
+      line-height: 1.5;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 16px;
+      padding: 0 16px;
+      overflow-x: hidden;
     }
 
-    /* Navbar */
-    .navbar {
+    .layout-container {
       width: 100%;
-      max-width: 680px;
+      max-width: 600px;
       display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    /* Top Header */
+    .site-header {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
-      align-items: center;
-      padding: 12px 18px;
-      background: rgba(26, 28, 32, 0.85);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      margin-bottom: 20px;
-    }
-    .brand {
-      font-weight: 700;
-      font-size: 17px;
-      letter-spacing: -0.3px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .brand-dot {
-      width: 10px;
-      height: 10px;
-      background: var(--success);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--success);
-    }
-    .badge {
-      font-size: 11px;
-      font-weight: 600;
-      background: var(--bg-elevated);
-      color: var(--text-secondary);
-      padding: 4px 10px;
-      border-radius: 20px;
-      border: 1px solid var(--border-subtle);
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-hairline);
     }
 
-    /* Main Card */
-    .card {
-      width: 100%;
-      max-width: 680px;
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 24px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
     }
 
-    /* File Info Box */
-    .file-box {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      padding: 14px 16px;
-      border-radius: 12px;
-      margin-bottom: 20px;
-    }
-    .file-icon {
-      width: 42px;
-      height: 42px;
-      background: rgba(99, 102, 241, 0.15);
-      color: #818cf8;
-      border-radius: 10px;
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      background-color: var(--brand-blue);
+      border-radius: var(--radius-sm);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
-    .file-meta { overflow: hidden; }
-    .file-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--text-secondary);
-      margin-bottom: 3px;
-    }
-    .file-name {
-      font-size: 14px;
+
+    .brand-name {
+      font-size: 16px;
       font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      letter-spacing: -0.02em;
     }
 
-    /* Ad Slot Container */
-    .ad-wrapper {
-      margin: 18px 0;
-      text-align: center;
-    }
-    .ad-tag {
-      font-size: 10px;
-      color: #6b7280;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      margin-bottom: 6px;
-    }
-    .ad-slot {
-      min-height: 90px;
-      background: #15171a;
-      border: 1px dashed #2e3238;
-      border-radius: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #525866;
+    .domain-tag {
+      font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Main Panel */
+    .main-content {
+      margin: 28px 0;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
       overflow: hidden;
     }
 
-    /* Circular Timer & Action */
-    .timer-section {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 16px 0;
+    .section-block {
+      padding: 22px 24px;
     }
-    .progress-ring {
-      position: relative;
-      width: 84px;
-      height: 84px;
+
+    .section-divider {
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    /* Verification & File Metadata */
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
       margin-bottom: 14px;
     }
-    .progress-ring svg { transform: rotate(-90deg); }
-    .progress-ring circle {
-      fill: transparent;
-      stroke-width: 5;
-    }
-    .ring-bg { stroke: var(--bg-elevated); }
-    .ring-fill {
-      stroke: var(--accent);
-      stroke-linecap: round;
-      stroke-dasharray: 226;
-      stroke-dashoffset: 0;
-      transition: stroke-dashoffset 1s linear, stroke 0.3s ease;
-    }
-    .timer-number {
-      position: absolute;
-      inset: 0;
-      display: flex;
+
+    .status-indicator {
+      display: inline-flex;
       align-items: center;
-      justify-content: center;
-      font-size: 22px;
-      font-weight: 700;
-    }
-    .status-text {
-      font-size: 13px;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 500;
       color: var(--text-secondary);
-      margin-bottom: 18px;
-      text-align: center;
     }
 
-    .btn-download {
-      width: 100%;
-      padding: 15px 20px;
-      border-radius: 12px;
-      border: none;
-      font-family: inherit;
-      font-size: 15px;
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--brand-blue);
+    }
+
+    .status-indicator.is-ready .status-dot {
+      background-color: var(--status-verified);
+    }
+
+    .status-indicator.is-error .status-dot {
+      background-color: var(--status-error);
+    }
+
+    .file-title {
+      font-size: 17px;
       font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
+      word-break: break-word;
+      margin-bottom: 6px;
+    }
+
+    .file-source {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
       display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Action Area & Linear Progress */
+    .action-area {
+      background-color: var(--bg-subtle);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background-color: var(--border-hairline);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background-color: var(--brand-blue);
+      transition: width 1s linear, background-color 0.2s ease;
+    }
+
+    .progress-fill.is-complete {
+      background-color: var(--status-verified);
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 44px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      transition: all 0.25s ease;
-    }
-    .btn-download:disabled {
-      background: var(--bg-elevated);
-      color: #6b7280;
-      border: 1px solid var(--border-subtle);
       cursor: not-allowed;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
-    .btn-download.ready {
-      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+
+    .btn-primary.is-ready {
+      background-color: var(--brand-blue);
+      border-color: var(--brand-blue);
       color: #ffffff;
       cursor: pointer;
-      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
-    }
-    .btn-download.ready:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(99, 102, 241, 0.5);
     }
 
-    /* Guide Section */
-    .guide {
-      margin-top: 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border-subtle);
+    .btn-primary.is-ready:hover {
+      background-color: var(--brand-blue-hover);
+      border-color: var(--brand-blue-hover);
     }
-    .guide h3 {
-      font-size: 14px;
+
+    .btn-primary.is-ready:active {
+      transform: translateY(1px);
+    }
+
+    .action-helper {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Ad Placement (Clean Integration) */
+    .ad-container {
+      padding: 16px 24px;
+      background-color: var(--bg-canvas);
+    }
+
+    .ad-caption {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .ad-slot {
+      width: 100%;
+      min-height: 90px;
+      border: 1px dashed var(--border-hairline);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      overflow: hidden;
+    }
+
+    /* Concise Notes */
+    .notes-heading {
+      font-size: 13px;
       font-weight: 600;
-      margin-bottom: 10px;
       color: var(--text-primary);
+      margin-bottom: 10px;
     }
-    .guide ul {
+
+    .notes-list {
       list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .notes-list li {
       font-size: 13px;
       color: var(--text-secondary);
-      line-height: 1.65;
-    }
-    .guide li {
+      padding-left: 14px;
       position: relative;
-      padding-left: 16px;
-      margin-bottom: 6px;
-    }
-    .guide li::before {
-      content: "•";
-      position: absolute;
-      left: 0;
-      color: #818cf8;
     }
 
-    footer {
-      margin-top: 20px;
+    .notes-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--text-muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: auto;
+      padding: 20px 0 28px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       font-size: 12px;
-      color: #6b7280;
+      color: var(--text-muted);
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 480px) {
+      .section-block {
+        padding: 18px 16px;
+      }
+      .ad-container {
+        padding: 14px 16px;
+      }
+      .file-title {
+        font-size: 15px;
+      }
+      .site-footer {
+        flex-direction: column;
+        gap: 6px;
+        text-align: center;
+      }
     }
   </style>
 </head>
 <body>
 
-  <nav class="navbar">
-    <div class="brand">
-      <span class="brand-dot"></span>
-      <span>LuvHub</span>
-    </div>
-    <span class="badge">Verified Safe Link</span>
-  </nav>
+  <div class="layout-container">
+    <header class="site-header">
+      <a href="https://luvhub.my.id" class="brand-link">
+        <div class="brand-mark" aria-hidden="true">
+          <!-- Monogram LuvHub Clean Geometric -->
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M6 4V18H18" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16.5" cy="7.5" r="2.5" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <span class="brand-name">LuvHub</span>
+      </a>
+      <span class="domain-tag">luvhub.my.id</span>
+    </header>
 
-  <main class="card">
-    <!-- Info File Otomatis -->
-    <div class="file-box">
-      <div class="file-icon">
-        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-        </svg>
-      </div>
-      <div class="file-meta">
-        <div class="file-label">File Siap Diunduh</div>
-        <div class="file-name" id="fileNameDisplay">Memeriksa tautan file...</div>
-      </div>
-    </div>
+    <main class="main-content">
+      <!-- 1. File & Verification Info -->
+      <section class="section-block">
+        <div class="status-row">
+          <div class="status-indicator" id="statusBadge">
+            <span class="status-dot"></span>
+            <span id="statusLabel">Memverifikasi tautan</span>
+          </div>
+        </div>
+        <h1 class="file-title" id="fileNameDisplay">Memuat informasi berkas...</h1>
+        <div class="file-source" id="fileHostDisplay">
+          <span>Host:</span>
+          <span id="hostName">—</span>
+        </div>
+      </section>
 
-    <!-- SLOT IKLAN ATAS -->
-    <div class="ad-wrapper">
-      <div class="ad-tag">Advertisement</div>
-      <div class="ad-slot">
-        <!-- Tempel Script Iklan Atas Di Sini -->
-        Slot Banner Iklan Atas
-      </div>
-    </div>
+      <!-- 2. Ad Slot Top -->
+      <section class="ad-container section-divider" aria-label="Advertisement">
+        <span class="ad-caption">Iklan</span>
+        <div class="ad-slot">
+          <!-- Tempel kode script iklan atas di sini -->
+          <span>Slot Iklan Atas</span>
+        </div>
+      </section>
 
-    <!-- Circular Timer & Tombol -->
-    <div class="timer-section">
-      <div class="progress-ring">
-        <svg width="84" height="84">
-          <circle class="ring-bg" cx="42" cy="42" r="36"></circle>
-          <circle class="ring-fill" id="ringFill" cx="42" cy="42" r="36"></circle>
-        </svg>
-        <div class="timer-number" id="timerNum">10</div>
-      </div>
-      <div class="status-text" id="statusText">Sedang menyiapkan server unduhan aman...</div>
+      <!-- 3. Primary Download Action -->
+      <section class="section-block section-divider action-area">
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progressBar">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
 
-      <button id="downloadBtn" class="btn-download" disabled>
-        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
-        </svg>
-        <span id="btnText">Tautan Terkunci</span>
-      </button>
-    </div>
+        <button type="button" id="downloadBtn" class="btn-primary" disabled>
+          <span id="btnLabel">Tunggu 10 detik</span>
+        </button>
 
-    <!-- SLOT IKLAN BAWAH -->
-    <div class="ad-wrapper">
-      <div class="ad-tag">Advertisement</div>
-      <div class="ad-slot">
-        <!-- Tempel Script Iklan Bawah Di Sini -->
-        Slot Banner Iklan Bawah
-      </div>
-    </div>
+        <p class="action-helper" id="helperText">Tautan akan terbuka otomatis setelah penghitung waktu selesai.</p>
+      </section>
 
-    <!-- Panduan Singkat -->
-    <div class="guide">
-      <h3>Catatan Unduhan & Pemasangan</h3>
-      <ul>
-        <li>Tunggu hingga lingkaran hitung mundur selesai sebelum menekan tombol unduhan.</li>
-        <li>Gunakan aplikasi ZArchiver atau ekstraktor arsip bawaan untuk membuka file yang diunduh.</li>
-        <li>Jika unduhan tidak otomatis berjalan, tahan tombol unduhan dan pilih buka di tab baru.</li>
-      </ul>
-    </div>
-  </main>
+      <!-- 4. Ad Slot Bottom -->
+      <section class="ad-container section-divider" aria-label="Advertisement">
+        <span class="ad-caption">Iklan</span>
+        <div class="ad-slot">
+          <!-- Tempel kode script iklan bawah di sini -->
+          <span>Slot Iklan Bawah</span>
+        </div>
+      </section>
 
-  <footer>&copy; 2026 LuvHub &bull; luvhub.my.id</footer>
+      <!-- 5. Concise Notes -->
+      <section class="section-block section-divider">
+        <h2 class="notes-heading">Catatan Unduhan</h2>
+        <ul class="notes-list">
+          <li>Pastikan koneksi stabil sebelum memulai pengunduhan berkas.</li>
+          <li>Gunakan ZArchiver atau pengelola berkas standar untuk mengekstrak arsip ZIP/RAR.</li>
+          <li>Jika halaman tujuan tidak terbuka otomatis, tekan dan tahan tombol unduh lalu buka di tab baru.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>&copy; 2026 LuvHub</span>
+      <span>Sistem Distribusi Tautan</span>
+    </footer>
+  </div>
 
   <script>
-    const params = new URLSearchParams(window.location.search);
-    const encodedUrl = params.get('url');
-    const btn = document.getElementById('downloadBtn');
-    const btnText = document.getElementById('btnText');
-    const timerNum = document.getElementById('timerNum');
-    const statusText = document.getElementById('statusText');
-    const fileNameDisplay = document.getElementById('fileNameDisplay');
-    const ringFill = document.getElementById('ringFill');
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const encodedUrl = params.get('url');
 
-    const totalTime = 10;
-    const circumference = 226;
-    let timeLeft = totalTime;
+      const statusBadge = document.getElementById('statusBadge');
+      const statusLabel = document.getElementById('statusLabel');
+      const fileNameDisplay = document.getElementById('fileNameDisplay');
+      const hostName = document.getElementById('hostName');
+      const progressBar = document.getElementById('progressBar');
+      const progressFill = document.getElementById('progressFill');
+      const downloadBtn = document.getElementById('downloadBtn');
+      const btnLabel = document.getElementById('btnLabel');
+      const helperText = document.getElementById('helperText');
 
-    if (!encodedUrl) {
-      fileNameDisplay.textContent = "Tautan tidak ditemukan";
-      statusText.textContent = "Parameter URL kosong atau tidak valid.";
-      timerNum.textContent = "!";
-    } else {
-      try {
-        const targetUrl = atob(encodedUrl);
-        // Ekstrak nama file otomatis dari URL (misal MediaFire)
-        const cleanPath = targetUrl.replace(/\/file\/?$/, '');
-        const extractedName = decodeURIComponent(cleanPath.split('/').pop()) || "Arsip_LuvHub.zip";
-        fileNameDisplay.textContent = extractedName;
+      const totalSeconds = 10;
+      let remaining = totalSeconds;
 
-        const timer = setInterval(() => {
-          timeLeft--;
-          timerNum.textContent = timeLeft;
-          const offset = circumference - ((totalTime - timeLeft) / totalTime) * circumference;
-          ringFill.style.strokeDashoffset = offset;
-
-          if (timeLeft <= 0) {
-            clearInterval(timer);
-            timerNum.textContent = "✓";
-            ringFill.style.stroke = "#10b981";
-            statusText.textContent = "Tautan terverifikasi! Silakan lanjut mengunduh.";
-            btn.disabled = false;
-            btn.classList.add('ready');
-            btnText.textContent = "Lanjutkan ke Unduhan";
-            btn.innerHTML = `
-              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-              </svg>
-              <span>Lanjutkan ke Unduhan</span>
-            `;
-            btn.onclick = () => {
-              window.location.href = targetUrl;
-            };
-          }
-        }, 1000);
-      } catch (e) {
-        fileNameDisplay.textContent = "Format Base64 tidak valid";
-        statusText.textContent = "Gagal mendekode tautan tujuan.";
-        timerNum.textContent = "✕";
+      function setErrorState(title, message) {
+        statusBadge.classList.add('is-error');
+        statusLabel.textContent = 'Tautan tidak valid';
+        fileNameDisplay.textContent = title;
+        hostName.textContent = 'Tidak tersedia';
+        btnLabel.textContent = 'Tautan tidak tersedia';
+        helperText.textContent = message;
       }
-    }
+
+      if (!encodedUrl) {
+        setErrorState('Parameter URL tidak ditemukan', 'Pastikan Anda mengakses halaman ini melalui tautan unduhan LuvHub yang valid.');
+        return;
+      }
+
+      let targetUrl = '';
+      try {
+        targetUrl = atob(encodedUrl).trim();
+        const parsedUrl = new URL(targetUrl);
+        if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+          throw new Error('Protokol tidak didukung');
+        }
+
+        hostName.textContent = parsedUrl.hostname.replace(/^www\./, '');
+        const cleanPath = parsedUrl.pathname.replace(/\/file\/?$/, '');
+        const rawName = decodeURIComponent(cleanPath.split('/').pop() || '');
+        fileNameDisplay.textContent = rawName || 'Berkas_Unduhan_LuvHub';
+      } catch (e) {
+        setErrorState('Format tautan rusak', 'Tautan tujuan tidak dapat didekode. Silakan laporkan tautan ini ke admin LuvHub.');
+        return;
+      }
+
+      const interval = setInterval(() => {
+        remaining -= 1;
+        const elapsed = totalSeconds - remaining;
+        const percent = Math.min(100, Math.round((elapsed / totalSeconds) * 100));
+
+        progressBar.setAttribute('aria-valuenow', elapsed);
+        progressFill.style.width = percent + '%';
+
+        if (remaining > 0) {
+          btnLabel.textContent = `Tunggu ${remaining} detik`;
+        } else {
+          clearInterval(interval);
+          statusBadge.classList.add('is-ready');
+          statusLabel.textContent = 'Tautan terverifikasi';
+          progressFill.classList.add('is-complete');
+
+          downloadBtn.disabled = false;
+          downloadBtn.classList.add('is-ready');
+          downloadBtn.innerHTML = `
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span>Unduh Berkas</span>
+          `;
+          helperText.textContent = 'Klik tombol di atas untuk menuju server penyimpanan.';
+
+          downloadBtn.addEventListener('click', () => {
+            window.location.href = targetUrl;
+          });
+        }
+      }, 1000);
+    })();
   </script>
 </body>
 </html>

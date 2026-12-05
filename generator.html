@@ -3,78 +3,264 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Safelink Generator - LuvHub</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <title>Generator Tautan — LuvHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background: #111215;
-      color: #f3f4f6;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      padding: 20px;
-      margin: 0;
+    :root {
+      --bg-canvas: #0d0e11;
+      --bg-surface: #14161a;
+      --bg-subtle: #1b1e24;
+      --border-hairline: #252830;
+      --border-strong: #323640;
+      --text-primary: #f1f3f5;
+      --text-secondary: #98a0ad;
+      --text-muted: #646b77;
+      --brand-blue: #2563eb;
+      --brand-blue-hover: #1d4ed8;
+      --radius-sm: 6px;
+      --radius-md: 10px;
     }
-    .box {
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 16px;
+    }
+
+    .layout-container {
       width: 100%;
-      max-width: 520px;
-      background: #1a1c20;
-      border: 1px solid #2e3238;
-      border-radius: 16px;
+      max-width: 600px;
+    }
+
+    .site-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      background-color: var(--brand-blue);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-name {
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .domain-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .panel {
+      margin-top: 28px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
       padding: 24px;
     }
-    h2 { font-size: 18px; margin: 0 0 16px; }
-    input {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 13px 14px;
-      margin-bottom: 12px;
-      background: #23262b;
-      border: 1px solid #2e3238;
-      border-radius: 10px;
-      color: #fff;
-      font-size: 14px;
-    }
-    .row { display: flex; gap: 10px; }
-    button {
-      flex: 1;
-      padding: 13px;
-      border: none;
-      border-radius: 10px;
+
+    .panel-title {
+      font-size: 16px;
       font-weight: 600;
-      cursor: pointer;
-      font-size: 14px;
+      margin-bottom: 4px;
     }
-    .btn-gen { background: #6366f1; color: #fff; }
-    .btn-copy { background: #2e3238; color: #f3f4f6; }
+
+    .panel-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .field-group {
+      margin-bottom: 16px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      background-color: var(--bg-subtle);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .text-input:focus {
+      border-color: var(--brand-blue);
+    }
+
+    .text-input[readonly] {
+      color: var(--text-secondary);
+      background-color: var(--bg-canvas);
+      border-color: var(--border-hairline);
+    }
+
+    .button-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      height: 42px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-primary {
+      flex: 2;
+      background-color: var(--brand-blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--brand-blue-hover);
+    }
+
+    .btn-secondary {
+      flex: 1;
+      background-color: var(--bg-subtle);
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: #232730;
+    }
+
+    .feedback-msg {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      min-height: 18px;
+    }
+
+    @media (max-width: 480px) {
+      .panel { padding: 18px 16px; }
+      .button-row { flex-direction: column; }
+      .btn { width: 100%; }
+    }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h2>LuvHub Safelink Generator</h2>
-    <input type="text" id="rawUrl" placeholder="Tempel link MediaFire / Google Drive...">
-    <input type="text" id="resultUrl" readonly placeholder="Hasil link luvhub.my.id muncul di sini...">
-    <div class="row">
-      <button class="btn-gen" onclick="generate()">Generate Link</button>
-      <button class="btn-copy" onclick="copyLink()">Salin Link</button>
-    </div>
+  <div class="layout-container">
+    <header class="site-header">
+      <a href="https://luvhub.my.id" class="brand-link">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <path d="M6 4V18H18" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="16.5" cy="7.5" r="2.5" fill="#FFFFFF"/>
+          </svg>
+        </div>
+        <span class="brand-name">LuvHub</span>
+      </a>
+      <span class="domain-tag">luvhub.my.id</span>
+    </header>
+
+    <main class="panel">
+      <h1 class="panel-title">Safelink Generator</h1>
+      <p class="panel-desc">Konversi tautan penyimpanan eksternal ke halaman gerbang unduhan LuvHub.</p>
+
+      <div class="field-group">
+        <label class="field-label" for="rawUrl">Tautan Asli (MediaFire, Google Drive, dll.)</label>
+        <input type="url" id="rawUrl" class="text-input" placeholder="https://www.mediafire.com/file/...">
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="resultUrl">Hasil Tautan LuvHub</label>
+        <input type="text" id="resultUrl" class="text-input" readonly placeholder="https://luvhub.my.id/download.html?url=...">
+      </div>
+
+      <div class="button-row">
+        <button type="button" class="btn btn-primary" onclick="generateLink()">Buat Tautan</button>
+        <button type="button" class="btn btn-secondary" onclick="copyLink()">Salin</button>
+      </div>
+
+      <p class="feedback-msg" id="feedbackMsg"></p>
+    </main>
   </div>
 
   <script>
-    function generate() {
-      const raw = document.getElementById('rawUrl').value.trim();
-      if (!raw) return;
-      const encoded = btoa(raw);
-      document.getElementById('resultUrl').value = `https://luvhub.my.id/download.html?url=${encoded}`;
+    function generateLink() {
+      const rawInput = document.getElementById('rawUrl').value.trim();
+      const resultInput = document.getElementById('resultUrl');
+      const feedback = document.getElementById('feedbackMsg');
+
+      if (!rawInput) {
+        feedback.textContent = 'Masukkan tautan tujuan terlebih dahulu.';
+        return;
+      }
+
+      try {
+        new URL(rawInput);
+        const encoded = btoa(rawInput);
+        resultInput.value = `https://luvhub.my.id/download.html?url=${encoded}`;
+        feedback.textContent = 'Tautan siap dibagikan.';
+      } catch (e) {
+        feedback.textContent = 'Format URL tidak valid. Pastikan diawali dengan https://';
+      }
     }
+
     function copyLink() {
-      const res = document.getElementById('resultUrl');
-      if (!res.value) return;
-      res.select();
-      navigator.clipboard.writeText(res.value);
-      alert("Link berhasil disalin!");
+      const resultInput = document.getElementById('resultUrl');
+      const feedback = document.getElementById('feedbackMsg');
+      if (!resultInput.value) return;
+
+      resultInput.select();
+      navigator.clipboard.writeText(resultInput.value).then(() => {
+        feedback.textContent = 'Tautan disalin ke papan klip.';
+      });
     }
   </script>
 </body>

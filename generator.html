@@ -2,25 +2,79 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Safelink Generator - LuvHub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    body { font-family: sans-serif; background: #121212; color: #fff; padding: 30px; }
-    input { width: 100%; padding: 10px; margin: 10px 0; background: #222; border: 1px solid #444; color: #fff; }
-    button { padding: 10px 20px; background: #10b981; border: none; color: #fff; font-weight: bold; cursor: pointer; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #111215;
+      color: #f3f4f6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+      margin: 0;
+    }
+    .box {
+      width: 100%;
+      max-width: 520px;
+      background: #1a1c20;
+      border: 1px solid #2e3238;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    h2 { font-size: 18px; margin: 0 0 16px; }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+      background: #23262b;
+      border: 1px solid #2e3238;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 14px;
+    }
+    .row { display: flex; gap: 10px; }
+    button {
+      flex: 1;
+      padding: 13px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-gen { background: #6366f1; color: #fff; }
+    .btn-copy { background: #2e3238; color: #f3f4f6; }
   </style>
 </head>
 <body>
-  <h3>Generator Link LuvHub</h3>
-  <input type="text" id="rawUrl" placeholder="Paste link MediaFire / Google Drive di sini...">
-  <button onclick="generate()">Buat Link Safelink</button>
-  <input type="text" id="resultUrl" readonly placeholder="Hasil link akan muncul di sini...">
+  <div class="box">
+    <h2>LuvHub Safelink Generator</h2>
+    <input type="text" id="rawUrl" placeholder="Tempel link MediaFire / Google Drive...">
+    <input type="text" id="resultUrl" readonly placeholder="Hasil link luvhub.my.id muncul di sini...">
+    <div class="row">
+      <button class="btn-gen" onclick="generate()">Generate Link</button>
+      <button class="btn-copy" onclick="copyLink()">Salin Link</button>
+    </div>
+  </div>
 
   <script>
     function generate() {
       const raw = document.getElementById('rawUrl').value.trim();
       if (!raw) return;
       const encoded = btoa(raw);
-      document.getElementById('resultUrl').value = `https://luvhub.web.id/download.html?url=${encoded}`;
+      document.getElementById('resultUrl').value = `https://luvhub.my.id/download.html?url=${encoded}`;
+    }
+    function copyLink() {
+      const res = document.getElementById('resultUrl');
+      if (!res.value) return;
+      res.select();
+      navigator.clipboard.writeText(res.value);
+      alert("Link berhasil disalin!");
     }
   </script>
 </body>

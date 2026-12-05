@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Safelink Generator - LuvHub</title>
+  <style>
+    body { font-family: sans-serif; background: #121212; color: #fff; padding: 30px; }
+    input { width: 100%; padding: 10px; margin: 10px 0; background: #222; border: 1px solid #444; color: #fff; }
+    button { padding: 10px 20px; background: #10b981; border: none; color: #fff; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h3>Generator Link LuvHub</h3>
+  <input type="text" id="rawUrl" placeholder="Paste link MediaFire / Google Drive di sini...">
+  <button onclick="generate()">Buat Link Safelink</button>
+  <input type="text" id="resultUrl" readonly placeholder="Hasil link akan muncul di sini...">
+
+  <script>
+    function generate() {
+      const raw = document.getElementById('rawUrl').value.trim();
+      if (!raw) return;
+      const encoded = btoa(raw);
+      document.getElementById('resultUrl').value = `https://luvhub.web.id/download.html?url=${encoded}`;
+    }
+  </script>
+</body>
+</html>

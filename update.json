@@ -1,7 +1,7 @@
 {
-  "versionCode": 3 ,
-  "versionName": "2.1.5",
-  "downloadUrl": "https://www.mediafire.com/file/emslc42qx9kb8xy/GTA_V_MOD_V2.1.0_by_luvhub.zip/file",
+  "versionCode": 3,
+  "versionName": "2.1.8",
+  "downloadUrl": "https://luvhub.my.id/download.html?url=aHR0cHM6Ly93d3cubWVkaWFmaXJlLmNvbS9maWxlL2Vtc2xjNDJxeDlrYjh4eS9HVEFfVl9NT0RfVjIuMS4wX2J5X2x1dmh1Yi56aXAvZmlsZQ==",
   "fileSize": " ±45MB [Zip] & ±90MB [APK]",
   "releaseDate": "2026-12-04",
   "changelog": [
@@ -16,7 +16,7 @@
     "- [Removed] Removed Import DLC Pack menu (already available in Skin/Vehicles menu)",
     "",
     "=== INDONESIA ===",
-    "- [Baru] Fitur Cek Update APK" ,
+    "- [Baru] Fitur Cek Update APK",
     "- [Baru] Fitur Import Graphics mendukung update.rpf/common.rpf, .zip, .oiv, dan .xml/.dat",
     "- [Fix] Sistem spawn kendaraan kini menghapus kendaraan spawn sebelumnya agar tidak menumpuk",
     "- [Fix] Perbaikan crash saat menjalankan game setelah mengimpor banyak kendaraan",
@@ -24,6 +24,5 @@
     "- [Fix] Posisi scroll menu mod in-game kini tetap terjaga setelah memilih fitur",
     "- [Optimasi] Startup GTA V lebih cepat setelah menekan tombol Play Game",
     "- [Hapus] Menghapus menu Import DLC Pack karena sudah tersedia di menu Skin/Vehicles"
-   ]
+  ]
 }
-

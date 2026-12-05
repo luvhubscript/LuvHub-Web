@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Download File - LuvHub</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background-color: #121212;
+      color: #e0e0e0;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      max-width: 720px;
+      width: 100%;
+      background: #1e1e1e;
+      padding: 24px;
+      border-radius: 10px;
+      border: 1px solid #333;
+    }
+    .ad-slot {
+      background: #2a2a2a;
+      border: 1px dashed #555;
+      padding: 20px;
+      text-align: center;
+      margin: 20px 0;
+      color: #888;
+      font-size: 13px;
+    }
+    .btn-download {
+      display: inline-block;
+      width: 100%;
+      padding: 14px;
+      background-color: #3b82f6;
+      color: white;
+      text-align: center;
+      text-decoration: none;
+      font-weight: bold;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .btn-download:disabled {
+      background-color: #444;
+      color: #999;
+      cursor: not-allowed;
+    }
+    .article {
+      line-height: 1.6;
+      font-size: 15px;
+      color: #ccc;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Mempersiapkan Tautan Unduhan...</h2>
+    <p>Harap tunggu beberapa detik sementara sistem memverifikasi tautan file kamu.</p>
+
+    <!-- SLOT IKLAN ATAS (Tempel kode AdSense / Adsterra di sini) -->
+    <div class="ad-slot">
+      [Slot Iklan Banner Atas 728x90 / Responsif]
+    </div>
+
+    <!-- TOMBOL TIMER & DOWNLOAD -->
+    <button id="downloadBtn" class="btn-download" disabled>Tunggu 10 detik...</button>
+
+    <!-- SLOT IKLAN BAWAH (Tempel kode AdSense / Adsterra di sini) -->
+    <div class="ad-slot">
+      [Slot Iklan Banner Bawah / Native Ad]
+    </div>
+
+    <!-- KONTEN ARTIKEL (Penting agar lolos review AdSense / tidak dianggap halaman kosong) -->
+    <div class="article">
+      <h3>Cara Pemasangan & Panduan Unduhan</h3>
+      <p>Pastikan koneksi internet stabil sebelum mengunduh file arsip. Jika unduhan tidak dimulai otomatis setelah tombol ditekan, periksa pengaturan pop-up pada browser kamu atau gunakan browser seperti Chrome.</p>
+      <p>Gunakan aplikasi ekstraktor arsip standar untuk membuka file yang telah diunduh sebelum memindahkannya ke direktori tujuan.</p>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const encodedUrl = params.get('url');
+    const btn = document.getElementById('downloadBtn');
+    let timeLeft = 10; // Durasi timer (detik)
+
+    if (!encodedUrl) {
+      btn.textContent = "Tautan Tidak Valid";
+    } else {
+      const timer = setInterval(() => {
+        timeLeft--;
+        if (timeLeft > 0) {
+          btn.textContent = `Tunggu ${timeLeft} detik...`;
+        } else {
+          clearInterval(timer);
+          try {
+            const targetUrl = atob(encodedUrl);
+            btn.disabled = false;
+            btn.textContent = "Menuju Link Download";
+            btn.onclick = () => {
+              window.location.href = targetUrl;
+            };
+          } catch (e) {
+            btn.textContent = "Format Link Rusak";
+          }
+        }
+      }, 1000);
+    }
+  </script>
+
+</body>
+</html>

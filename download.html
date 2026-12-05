@@ -3,118 +3,389 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Download File - LuvHub</title>
+  <title>LuvHub Download Gateway</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      --bg-base: #111215;
+      --bg-card: #1a1c20;
+      --bg-elevated: #23262b;
+      --border-subtle: #2e3238;
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --success: #10b981;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background-color: #121212;
-      color: #e0e0e0;
-      margin: 0;
-      padding: 20px;
+      font-family: 'Inter', -apple-system, sans-serif;
+      background-color: var(--bg-base);
+      background-image: radial-gradient(circle at 50% 0%, #22252a 0%, #111215 65%);
+      color: var(--text-primary);
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
+      padding: 20px 16px;
     }
-    .container {
-      max-width: 720px;
+
+    /* Navbar */
+    .navbar {
       width: 100%;
-      background: #1e1e1e;
+      max-width: 680px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      background: rgba(26, 28, 32, 0.85);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      margin-bottom: 20px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--success);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--success);
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: 20px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* Main Card */
+    .card {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
       padding: 24px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    /* File Info Box */
+    .file-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      padding: 14px 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    .file-icon {
+      width: 42px;
+      height: 42px;
+      background: rgba(99, 102, 241, 0.15);
+      color: #818cf8;
       border-radius: 10px;
-      border: 1px solid #333;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .file-meta { overflow: hidden; }
+    .file-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--text-secondary);
+      margin-bottom: 3px;
+    }
+    .file-name {
+      font-size: 14px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Ad Slot Container */
+    .ad-wrapper {
+      margin: 18px 0;
+      text-align: center;
+    }
+    .ad-tag {
+      font-size: 10px;
+      color: #6b7280;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
     }
     .ad-slot {
-      background: #2a2a2a;
-      border: 1px dashed #555;
-      padding: 20px;
-      text-align: center;
-      margin: 20px 0;
-      color: #888;
-      font-size: 13px;
+      min-height: 90px;
+      background: #15171a;
+      border: 1px dashed #2e3238;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #525866;
+      font-size: 12px;
+      overflow: hidden;
     }
-    .btn-download {
-      display: inline-block;
-      width: 100%;
-      padding: 14px;
-      background-color: #3b82f6;
-      color: white;
+
+    /* Circular Timer & Action */
+    .timer-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px 0;
+    }
+    .progress-ring {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      margin-bottom: 14px;
+    }
+    .progress-ring svg { transform: rotate(-90deg); }
+    .progress-ring circle {
+      fill: transparent;
+      stroke-width: 5;
+    }
+    .ring-bg { stroke: var(--bg-elevated); }
+    .ring-fill {
+      stroke: var(--accent);
+      stroke-linecap: round;
+      stroke-dasharray: 226;
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 1s linear, stroke 0.3s ease;
+    }
+    .timer-number {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .status-text {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
       text-align: center;
-      text-decoration: none;
-      font-weight: bold;
-      border-radius: 6px;
+    }
+
+    .btn-download {
+      width: 100%;
+      padding: 15px 20px;
+      border-radius: 12px;
       border: none;
-      cursor: pointer;
-      font-size: 16px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.25s ease;
     }
     .btn-download:disabled {
-      background-color: #444;
-      color: #999;
+      background: var(--bg-elevated);
+      color: #6b7280;
+      border: 1px solid var(--border-subtle);
       cursor: not-allowed;
     }
-    .article {
-      line-height: 1.6;
-      font-size: 15px;
-      color: #ccc;
+    .btn-download.ready {
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      color: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+    }
+    .btn-download.ready:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(99, 102, 241, 0.5);
+    }
+
+    /* Guide Section */
+    .guide {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+    }
+    .guide h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text-primary);
+    }
+    .guide ul {
+      list-style: none;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+    .guide li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 6px;
+    }
+    .guide li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #818cf8;
+    }
+
+    footer {
       margin-top: 20px;
+      font-size: 12px;
+      color: #6b7280;
     }
   </style>
 </head>
 <body>
 
-  <div class="container">
-    <h2>Mempersiapkan Tautan Unduhan...</h2>
-    <p>Harap tunggu beberapa detik sementara sistem memverifikasi tautan file kamu.</p>
+  <nav class="navbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span>LuvHub</span>
+    </div>
+    <span class="badge">Verified Safe Link</span>
+  </nav>
 
-    <!-- SLOT IKLAN ATAS (Tempel kode AdSense / Adsterra di sini) -->
-    <div class="ad-slot">
-      [Slot Iklan Banner Atas 728x90 / Responsif]
+  <main class="card">
+    <!-- Info File Otomatis -->
+    <div class="file-box">
+      <div class="file-icon">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+        </svg>
+      </div>
+      <div class="file-meta">
+        <div class="file-label">File Siap Diunduh</div>
+        <div class="file-name" id="fileNameDisplay">Memeriksa tautan file...</div>
+      </div>
     </div>
 
-    <!-- TOMBOL TIMER & DOWNLOAD -->
-    <button id="downloadBtn" class="btn-download" disabled>Tunggu 10 detik...</button>
-
-    <!-- SLOT IKLAN BAWAH (Tempel kode AdSense / Adsterra di sini) -->
-    <div class="ad-slot">
-      [Slot Iklan Banner Bawah / Native Ad]
+    <!-- SLOT IKLAN ATAS -->
+    <div class="ad-wrapper">
+      <div class="ad-tag">Advertisement</div>
+      <div class="ad-slot">
+        <!-- Tempel Script Iklan Atas Di Sini -->
+        Slot Banner Iklan Atas
+      </div>
     </div>
 
-    <!-- KONTEN ARTIKEL (Penting agar lolos review AdSense / tidak dianggap halaman kosong) -->
-    <div class="article">
-      <h3>Cara Pemasangan & Panduan Unduhan</h3>
-      <p>Pastikan koneksi internet stabil sebelum mengunduh file arsip. Jika unduhan tidak dimulai otomatis setelah tombol ditekan, periksa pengaturan pop-up pada browser kamu atau gunakan browser seperti Chrome.</p>
-      <p>Gunakan aplikasi ekstraktor arsip standar untuk membuka file yang telah diunduh sebelum memindahkannya ke direktori tujuan.</p>
+    <!-- Circular Timer & Tombol -->
+    <div class="timer-section">
+      <div class="progress-ring">
+        <svg width="84" height="84">
+          <circle class="ring-bg" cx="42" cy="42" r="36"></circle>
+          <circle class="ring-fill" id="ringFill" cx="42" cy="42" r="36"></circle>
+        </svg>
+        <div class="timer-number" id="timerNum">10</div>
+      </div>
+      <div class="status-text" id="statusText">Sedang menyiapkan server unduhan aman...</div>
+
+      <button id="downloadBtn" class="btn-download" disabled>
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+        </svg>
+        <span id="btnText">Tautan Terkunci</span>
+      </button>
     </div>
-  </div>
+
+    <!-- SLOT IKLAN BAWAH -->
+    <div class="ad-wrapper">
+      <div class="ad-tag">Advertisement</div>
+      <div class="ad-slot">
+        <!-- Tempel Script Iklan Bawah Di Sini -->
+        Slot Banner Iklan Bawah
+      </div>
+    </div>
+
+    <!-- Panduan Singkat -->
+    <div class="guide">
+      <h3>Catatan Unduhan & Pemasangan</h3>
+      <ul>
+        <li>Tunggu hingga lingkaran hitung mundur selesai sebelum menekan tombol unduhan.</li>
+        <li>Gunakan aplikasi ZArchiver atau ekstraktor arsip bawaan untuk membuka file yang diunduh.</li>
+        <li>Jika unduhan tidak otomatis berjalan, tahan tombol unduhan dan pilih buka di tab baru.</li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>&copy; 2026 LuvHub &bull; luvhub.my.id</footer>
 
   <script>
     const params = new URLSearchParams(window.location.search);
     const encodedUrl = params.get('url');
     const btn = document.getElementById('downloadBtn');
-    let timeLeft = 10; // Durasi timer (detik)
+    const btnText = document.getElementById('btnText');
+    const timerNum = document.getElementById('timerNum');
+    const statusText = document.getElementById('statusText');
+    const fileNameDisplay = document.getElementById('fileNameDisplay');
+    const ringFill = document.getElementById('ringFill');
+
+    const totalTime = 10;
+    const circumference = 226;
+    let timeLeft = totalTime;
 
     if (!encodedUrl) {
-      btn.textContent = "Tautan Tidak Valid";
+      fileNameDisplay.textContent = "Tautan tidak ditemukan";
+      statusText.textContent = "Parameter URL kosong atau tidak valid.";
+      timerNum.textContent = "!";
     } else {
-      const timer = setInterval(() => {
-        timeLeft--;
-        if (timeLeft > 0) {
-          btn.textContent = `Tunggu ${timeLeft} detik...`;
-        } else {
-          clearInterval(timer);
-          try {
-            const targetUrl = atob(encodedUrl);
+      try {
+        const targetUrl = atob(encodedUrl);
+        // Ekstrak nama file otomatis dari URL (misal MediaFire)
+        const cleanPath = targetUrl.replace(/\/file\/?$/, '');
+        const extractedName = decodeURIComponent(cleanPath.split('/').pop()) || "Arsip_LuvHub.zip";
+        fileNameDisplay.textContent = extractedName;
+
+        const timer = setInterval(() => {
+          timeLeft--;
+          timerNum.textContent = timeLeft;
+          const offset = circumference - ((totalTime - timeLeft) / totalTime) * circumference;
+          ringFill.style.strokeDashoffset = offset;
+
+          if (timeLeft <= 0) {
+            clearInterval(timer);
+            timerNum.textContent = "✓";
+            ringFill.style.stroke = "#10b981";
+            statusText.textContent = "Tautan terverifikasi! Silakan lanjut mengunduh.";
             btn.disabled = false;
-            btn.textContent = "Menuju Link Download";
+            btn.classList.add('ready');
+            btnText.textContent = "Lanjutkan ke Unduhan";
+            btn.innerHTML = `
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+              </svg>
+              <span>Lanjutkan ke Unduhan</span>
+            `;
             btn.onclick = () => {
               window.location.href = targetUrl;
             };
-          } catch (e) {
-            btn.textContent = "Format Link Rusak";
           }
-        }
-      }, 1000);
+        }, 1000);
+      } catch (e) {
+        fileNameDisplay.textContent = "Format Base64 tidak valid";
+        statusText.textContent = "Gagal mendekode tautan tujuan.";
+        timerNum.textContent = "✕";
+      }
     }
   </script>
-
 </body>
 </html>

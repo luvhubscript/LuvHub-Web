@@ -1,13 +1,12 @@
 {
   "versionCode": 3,
   "versionName": "2.1.8",
-  "downloadUrl": "https://luvhub.my.id/download.html?url=aHR0cHM6Ly93d3cubWVkaWFmaXJlLmNvbS9maWxlL2Vtc2xjNDJxeDlrYjh4eS9HVEFfVl9NT0RfVjIuMS4wX2J5X2x1dmh1Yi56aXAvZmlsZQ==",
+  "downloadUrl": "https://luvhub.my.id/download.html?id=TlZHbyQBAjgGWB0fRUE5eCoKKBwXLhwQVx5RWSN5IQYgEFkyF1JTWANfPj8iGnUHRXxaJWZxGWBlGwgrZwNEZkRMChtQT2UaMhkEABRjXkkcSltGYTAuAyk",
   "fileSize": " ±45MB [Zip] & ±90MB [APK]",
   "releaseDate": "2026-12-04",
   "changelog": [
     "=== ENGLISH ===",
     "- [New] Check the APK update feature. ",
-    "- [New] Import Graphics feature supporting update.rpf/common.rpf, .zip, .oiv, and .xml/.dat",
     "- [Fix] Vehicle spawn system now removes previously spawned vehicles to prevent stacking",
     "- [Fix] Fixed crash when launching the game after importing multiple vehicles",
     "- [Fix] Fixed import freezes and improved RPF archive read/write stability",
@@ -17,7 +16,6 @@
     "",
     "=== INDONESIA ===",
     "- [Baru] Fitur Cek Update APK",
-    "- [Baru] Fitur Import Graphics mendukung update.rpf/common.rpf, .zip, .oiv, dan .xml/.dat",
     "- [Fix] Sistem spawn kendaraan kini menghapus kendaraan spawn sebelumnya agar tidak menumpuk",
     "- [Fix] Perbaikan crash saat menjalankan game setelah mengimpor banyak kendaraan",
     "- [Fix] Perbaikan proses impor yang sering macet dan peningkatan stabilitas baca/tulis arsip RPF",

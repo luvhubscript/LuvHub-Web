@@ -2,12 +2,10 @@
   "versionCode": 3,
   "versionName": "2.1.9",
   "downloadUrl": "https://luvhub.my.id/download.html?id=N3hGSyQBAjgGWB0fRUFAVisuKBwXLhwQVx5RWVpXICIgEFk_EgFUXAtBDxI1IjVDTyBaJWZxGWAcNQkPZwNEZkRMCxtQTxw0Mz0EABRmDwtCH1RfWx0",
-  "fileSize": " 45MB [Zip] & 90MB [APK]",
+  "fileSize": " ±45MB [Zip] & ±90MB [APK]",
   "releaseDate": "2026-12-04",
   "changelog": [
-    
     "[Add features]",
-    
     "• Free Cam.",
     "• Cinematic Orbit",
     "• Cinematic Flyby",
@@ -16,10 +14,7 @@
     "• Open All Doors Car",
     "• Fire Bullets",
     "• Added include sound system for vehicle mod import",
-    "",
-    
-    "[Fix]",
-    
+    "\n[Fix]",
     "• Car mod sound fix.",
     "• Full optimization of the mod system.",
     "• Fix auto exit from newly spawned car."

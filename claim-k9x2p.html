@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>LuvHub Key Generator</title>
 </head>
-<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#090d16;color:#fff;font-family:sans-serif;padding:20px">
+<body style="display:none;margin:0;min-height:100vh;align-items:center;justify-content:center;background:#090d16;color:#fff;font-family:sans-serif;padding:20px">
   <div style="width:100%;max-width:400px;background:#0f1420;border:1px solid rgba(56,189,248,.35);border-radius:16px;padding:24px;text-align:center">
     <h2 style="margin:0 0 8px">LUVHUB 15-DAY KEY</h2>
     <p style="margin:0 0 16px;color:#94a3b8;font-size:13px">Paste your Device ID from the app to generate your key.</p>
@@ -22,7 +22,10 @@
   const ref = (document.referrer || '').toLowerCase();
   if (!ref.includes('linkvertise.com') && !ref.includes('link-target.net') && !ref.includes('link-hub.net')) {
     location.replace('https://luvhub.my.id/getkey');
+  } else {
+    document.body.style.display = 'flex';
   }
+
   const p = new URLSearchParams(location.search);
   if (p.get('device')) document.getElementById('dev').value = p.get('device').trim().toUpperCase();
 

@@ -1,47 +1,406 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>LuvHub Key Generator</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>15-Day Key - LuvHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --surface-subtle: #131519;
+      --border: #1e2026;
+      --border-control: #2a2d36;
+      --text-primary: #f4f5f7;
+      --text-secondary: #9aa0ab;
+      --text-tertiary: #636975;
+      --accent-blue: #2563eb;
+      --accent-blue-hover: #1d4ed8;
+      --text-error: #e11d48;
+      --text-success: #22c55e;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      display: none;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 20px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wordmark {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .host-domain {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    .social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    .social-link:hover {
+      color: var(--text-primary);
+    }
+
+    main {
+      padding: 40px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .page-header {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .status-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .status-text.is-error {
+      color: var(--text-error);
+    }
+
+    .status-text.is-success {
+      color: var(--text-success);
+    }
+
+    .page-title {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--text-primary);
+    }
+
+    .page-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .form-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .input-field {
+      width: 100%;
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border-control);
+      background-color: var(--surface-subtle);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .input-field::placeholder {
+      color: var(--text-tertiary);
+    }
+
+    .input-field:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .key-output {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background-color: var(--surface-subtle);
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      word-break: break-all;
+      display: flex;
+      align-items: center;
+    }
+
+    .btn-primary {
+      width: 100%;
+      height: 44px;
+      padding: 0 18px;
+      border-radius: 6px;
+      border: 1px solid var(--accent-blue);
+      background-color: var(--accent-blue);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--accent-blue-hover);
+      border-color: var(--accent-blue-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      width: 100%;
+      height: 44px;
+      padding: 0 18px;
+      border-radius: 6px;
+      border: 1px solid var(--border-control);
+      background-color: var(--surface-subtle);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      border-color: var(--text-tertiary);
+    }
+
+    .btn-secondary:disabled {
+      color: var(--text-tertiary);
+      cursor: not-allowed;
+    }
+
+    .notes-section {
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .notes-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .notes-list {
+      list-style-type: disc;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .notes-list li::marker {
+      color: var(--text-tertiary);
+    }
+
+    footer {
+      margin-top: auto;
+      padding: 24px 0 32px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    @media (max-width: 480px) {
+      main {
+        padding: 32px 0;
+        gap: 24px;
+      }
+      .page-title {
+        font-size: 19px;
+      }
+    }
+  </style>
+  <script>
+    (function () {
+      const ref = (document.referrer || '').toLowerCase();
+      if (!ref.includes('linkvertise.com')) {
+        window.location.replace('https://luvhub.my.id/getkey');
+      } else {
+        document.addEventListener('DOMContentLoaded', function () {
+          document.body.style.display = 'flex';
+        });
+      }
+    })();
+  </script>
 </head>
-<body style="display:none;margin:0;min-height:100vh;align-items:center;justify-content:center;background:#090d16;color:#fff;font-family:sans-serif;padding:20px">
-  <div style="width:100%;max-width:400px;background:#0f1420;border:1px solid rgba(56,189,248,.35);border-radius:16px;padding:24px;text-align:center">
-    <h2 style="margin:0 0 8px">LUVHUB 15-DAY KEY</h2>
-    <p style="margin:0 0 16px;color:#94a3b8;font-size:13px">Paste your Device ID from the app to generate your key.</p>
-    <input id="dev" placeholder="Paste Device ID" style="width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #334155;background:#1a2233;color:#fff;text-align:center;font-size:14px">
-    <br><br>
-    <button onclick="getKey()" style="width:100%;padding:12px;border:0;border-radius:10px;background:#16a34a;color:#fff;font-weight:bold;font-size:14px;cursor:pointer">GENERATE KEY</button>
-    <br><br>
-    <div id="key" style="font-size:14px;font-weight:bold;padding:12px;background:#1a2233;border-radius:10px;word-break:break-all;min-height:20px">-</div>
-    <br>
-    <button onclick="copyKey()" style="width:100%;padding:11px;border:0;border-radius:10px;background:#0284c7;color:#fff;font-weight:bold;font-size:13px;cursor:pointer">COPY KEY</button>
+<body>
+
+  <div class="container">
+    <header>
+      <a href="https://luvhub.my.id" class="wordmark">LuvHub</a>
+      <div class="header-actions">
+        <span class="host-domain">luvhub.my.id</span>
+        <a href="https://discord.gg/TWNdGg8KwY" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Join LuvHub Discord" title="Join LuvHub Discord">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+          </svg>
+        </a>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-header">
+        <p class="status-text" id="statusText">Verification completed</p>
+        <h1 class="page-title">LuvHub 15-Day Access Key</h1>
+        <p class="page-desc">Paste your Device ID from the app to generate your personal 15-day key.</p>
+      </section>
+
+      <section class="form-block">
+        <input type="text" id="deviceInput" class="input-field" placeholder="Paste Device ID (e.g. A1B2C3D4...)" autocomplete="off" spellcheck="false">
+        <button type="button" id="generateBtn" class="btn-primary">Generate Key</button>
+        <div id="keyOutput" class="key-output">-</div>
+        <button type="button" id="copyBtn" class="btn-secondary" disabled>Copy Key</button>
+      </section>
+
+      <section class="notes-section">
+        <h2 class="notes-title">Activation notes</h2>
+        <ul class="notes-list">
+          <li>Each generated key is locked to your Device ID and stays active for 15 days.</li>
+          <li>Do not share your key with other devices; it will be rejected automatically.</li>
+          <li>If you encounter issues during activation, report them on the LuvHub Community Discord.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <span>&copy; 2026 LuvHub</span>
+      <span>Key Distribution</span>
+    </footer>
   </div>
 
   <script>
-  const ref = (document.referrer || '').toLowerCase();
-  if (!ref.includes('linkvertise.com') && !ref.includes('link-target.net') && !ref.includes('link-hub.net')) {
-    location.replace('https://luvhub.my.id/getkey');
-  } else {
-    document.body.style.display = 'flex';
-  }
+    (function () {
+      const statusText = document.getElementById('statusText');
+      const deviceInput = document.getElementById('deviceInput');
+      const generateBtn = document.getElementById('generateBtn');
+      const keyOutput = document.getElementById('keyOutput');
+      const copyBtn = document.getElementById('copyBtn');
 
-  const p = new URLSearchParams(location.search);
-  if (p.get('device')) document.getElementById('dev').value = p.get('device').trim().toUpperCase();
+      let currentKey = '';
 
-  async function getKey() {
-    const dev = document.getElementById('dev').value.trim().toUpperCase();
-    if (!dev) { document.getElementById('key').innerText = 'Enter Device ID first'; return; }
-    document.getElementById('key').innerText = 'Generating...';
-    const r = await fetch('/api/key?device=' + encodeURIComponent(dev));
-    const j = await r.json();
-    document.getElementById('key').innerText = j.key || j.error || 'Error';
-  }
-  function copyKey() {
-    const t = document.getElementById('key').innerText;
-    if (t.startsWith('LUV-')) navigator.clipboard.writeText(t);
-  }
-  if (document.getElementById('dev').value) getKey();
+      function setStatus(msg, type) {
+        statusText.classList.remove('is-error', 'is-success');
+        if (type) statusText.classList.add(type);
+        statusText.textContent = msg;
+      }
+
+      generateBtn.addEventListener('click', async function () {
+        const dev = deviceInput.value.trim().toUpperCase();
+        if (!dev) {
+          setStatus('Please enter your Device ID first.', 'is-error');
+          deviceInput.focus();
+          return;
+        }
+
+        generateBtn.disabled = true;
+        generateBtn.textContent = 'Generating...';
+        setStatus('Requesting key from server...', '');
+
+        try {
+          const res = await fetch('/api/key?device=' + encodeURIComponent(dev));
+          const data = await res.json();
+          if (!res.ok || !data.key) {
+            throw new Error(data.error || 'Failed to generate key.');
+          }
+          currentKey = data.key;
+          keyOutput.textContent = currentKey;
+          copyBtn.disabled = false;
+          setStatus('Key generated (valid for 15 days)', 'is-success');
+        } catch (err) {
+          setStatus(err.message || 'Server error.', 'is-error');
+        } finally {
+          generateBtn.disabled = false;
+          generateBtn.textContent = 'Generate Key';
+        }
+      });
+
+      copyBtn.addEventListener('click', async function () {
+        if (!currentKey) return;
+        try {
+          await navigator.clipboard.writeText(currentKey);
+          copyBtn.textContent = 'Copied!';
+          setTimeout(function () {
+            copyBtn.textContent = 'Copy Key';
+          }, 1500);
+        } catch (_) {
+          setStatus('Copy failed, please copy the key manually.', 'is-error');
+        }
+      });
+    })();
   </script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 import crypto from 'crypto';
 
 const ALPH = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-const ALLOWED_REFS = ['linkvertise.com', 'loot-link.com', 'safelinku.com', 'luvhub.my.id'];
+const ALLOWED_REFS = ['linkvertise.com'];
 
 export default function handler(req, res) {
   const ref = (req.headers.referer || '').toLowerCase();

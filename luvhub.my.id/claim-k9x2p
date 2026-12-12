@@ -1,258 +1,44 @@
-<!DOCTYPE html>
-<html lang="id">
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Generator Tautan - LuvHub</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #0b0c0e;
-      --surface-subtle: #131519;
-      --border: #1e2026;
-      --border-control: #2a2d36;
-      --text-primary: #f4f5f7;
-      --text-secondary: #9aa0ab;
-      --text-tertiary: #636975;
-      --accent-blue: #2563eb;
-      --accent-blue-hover: #1d4ed8;
-    }
-
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-primary);
-      line-height: 1.55;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 0 20px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 560px;
-    }
-
-    header {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      padding: 28px 0 24px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .wordmark {
-      font-size: 17px;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      color: var(--text-primary);
-      text-decoration: none;
-    }
-
-    .host-domain {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      color: var(--text-tertiary);
-    }
-
-    main {
-      padding: 40px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .page-title {
-      font-size: 20px;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-      margin-bottom: 4px;
-    }
-
-    .page-desc {
-      font-size: 13px;
-      color: var(--text-secondary);
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    label {
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--text-secondary);
-    }
-
-    input {
-      width: 100%;
-      height: 42px;
-      padding: 0 12px;
-      background-color: var(--surface-subtle);
-      border: 1px solid var(--border-control);
-      border-radius: 6px;
-      color: var(--text-primary);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
-      outline: none;
-      transition: border-color 0.15s ease;
-    }
-
-    input:focus {
-      border-color: var(--accent-blue);
-    }
-
-    input[readonly] {
-      color: var(--text-secondary);
-      border-color: var(--border);
-    }
-
-    .actions {
-      display: flex;
-      gap: 10px;
-    }
-
-    button {
-      height: 42px;
-      padding: 0 16px;
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 500;
-      cursor: pointer;
-      border: 1px solid transparent;
-      transition: background-color 0.15s ease;
-    }
-
-    .btn-primary {
-      flex: 2;
-      background-color: var(--accent-blue);
-      color: #ffffff;
-    }
-
-    .btn-primary:hover {
-      background-color: var(--accent-blue-hover);
-    }
-
-    .btn-secondary {
-      flex: 1;
-      background-color: var(--surface-subtle);
-      border-color: var(--border-control);
-      color: var(--text-primary);
-    }
-
-    .btn-secondary:hover {
-      background-color: #191c22;
-    }
-
-    .status-msg {
-      font-size: 12px;
-      color: var(--text-tertiary);
-      min-height: 18px;
-    }
-
-    @media (max-width: 480px) {
-      .actions {
-        flex-direction: column;
-      }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LuvHub Key Generator</title>
 </head>
-<body>
-  <div class="container">
-    <header>
-      <a href="https://luvhub.my.id" class="wordmark">LuvHub</a>
-      <span class="host-domain">luvhub.my.id</span>
-    </header>
-
-    <main>
-      <div>
-        <h1 class="page-title">Generator tautan</h1>
-        <p class="page-desc">Ubah tautan penyimpanan langsung menjadi tautan unduhan acak LuvHub.</p>
-      </div>
-
-      <div class="field">
-        <label for="rawUrl">Tautan penyimpanan asli</label>
-        <input type="url" id="rawUrl" placeholder="https://www.mediafire.com/file/...">
-      </div>
-
-      <div class="field">
-        <label for="resultUrl">Tautan unduhan LuvHub</label>
-        <input type="text" id="resultUrl" readonly placeholder="https://luvhub.my.id/download.html?id=...">
-      </div>
-
-      <div class="actions">
-        <button type="button" class="btn-primary" onclick="generateLink()">Buat tautan</button>
-        <button type="button" class="btn-secondary" onclick="copyLink()">Salin tautan</button>
-      </div>
-
-      <p class="status-msg" id="statusMsg"></p>
-    </main>
+<body style="margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#090d16;color:#fff;font-family:sans-serif;padding:20px">
+  <div style="width:100%;max-width:400px;background:#0f1420;border:1px solid rgba(56,189,248,.35);border-radius:16px;padding:24px;text-align:center">
+    <h2 style="margin:0 0 8px">LUVHUB 15-DAY KEY</h2>
+    <p style="margin:0 0 16px;color:#94a3b8;font-size:13px">Paste your Device ID from the app to generate your key.</p>
+    <input id="dev" placeholder="Paste Device ID" style="width:100%;box-sizing:border-box;padding:11px;border-radius:10px;border:1px solid #334155;background:#1a2233;color:#fff;text-align:center;font-size:14px">
+    <br><br>
+    <button onclick="getKey()" style="width:100%;padding:12px;border:0;border-radius:10px;background:#16a34a;color:#fff;font-weight:bold;font-size:14px;cursor:pointer">GENERATE KEY</button>
+    <br><br>
+    <div id="key" style="font-size:14px;font-weight:bold;padding:12px;background:#1a2233;border-radius:10px;word-break:break-all;min-height:20px">-</div>
+    <br>
+    <button onclick="copyKey()" style="width:100%;padding:11px;border:0;border-radius:10px;background:#0284c7;color:#fff;font-weight:bold;font-size:13px;cursor:pointer">COPY KEY</button>
   </div>
 
   <script>
-    const SECRET_KEY = "LuvHub2026";
+  const ref = (document.referrer || '').toLowerCase();
+  if (!ref.includes('linkvertise.com') && !ref.includes('link-target.net') && !ref.includes('link-hub.net')) {
+    location.replace('https://luvhub.my.id/getkey');
+  }
+  const p = new URLSearchParams(location.search);
+  if (p.get('device')) document.getElementById('dev').value = p.get('device').trim().toUpperCase();
 
-    function encryptUrl(url) {
-      const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-      let salt = '';
-      for (let i = 0; i < 4; i++) {
-        salt += chars.charAt(Math.floor(Math.random() * chars.length));
-      }
-
-      const fullKey = SECRET_KEY + salt;
-      let xored = '';
-      for (let i = 0; i < url.length; i++) {
-        const charCode = url.charCodeAt(i) ^ fullKey.charCodeAt(i % fullKey.length);
-        xored += String.fromCharCode(charCode);
-      }
-
-      const combined = salt + xored;
-      return btoa(combined).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-    }
-
-    function generateLink() {
-      const raw = document.getElementById('rawUrl').value.trim();
-      const result = document.getElementById('resultUrl');
-      const status = document.getElementById('statusMsg');
-
-      if (!raw) {
-        status.textContent = 'Masukkan tautan tujuan terlebih dahulu.';
-        return;
-      }
-
-      try {
-        new URL(raw);
-        const token = encryptUrl(raw);
-        result.value = `https://luvhub.my.id/download.html?id=${token}`;
-        status.textContent = 'Tautan acak berhasil dibuat.';
-      } catch (e) {
-        status.textContent = 'Format URL tidak valid. Pastikan diawali https://';
-      }
-    }
-
-    function copyLink() {
-      const result = document.getElementById('resultUrl');
-      const status = document.getElementById('statusMsg');
-      if (!result.value) return;
-
-      result.select();
-      navigator.clipboard.writeText(result.value).then(() => {
-        status.textContent = 'Tautan disalin ke papan klip.';
-      });
-    }
+  async function getKey() {
+    const dev = document.getElementById('dev').value.trim().toUpperCase();
+    if (!dev) { document.getElementById('key').innerText = 'Enter Device ID first'; return; }
+    document.getElementById('key').innerText = 'Generating...';
+    const r = await fetch('/api/key?device=' + encodeURIComponent(dev));
+    const j = await r.json();
+    document.getElementById('key').innerText = j.key || j.error || 'Error';
+  }
+  function copyKey() {
+    const t = document.getElementById('key').innerText;
+    if (t.startsWith('LUV-')) navigator.clipboard.writeText(t);
+  }
+  if (document.getElementById('dev').value) getKey();
   </script>
 </body>
 </html>

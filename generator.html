@@ -1,8 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generator Tautan - LuvHub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0c0e;
+      --surface-subtle: #131519;
+      --border: #1e2026;
+      --border-control: #2a2d36;
+      --text-primary: #f4f5f7;
+      --text-secondary: #9aa0ab;
+      --text-tertiary: #636975;
+      --accent-blue: #2563eb;
+      --accent-blue-hover: #1d4ed8;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 28px 0 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wordmark {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      text-decoration: none;
+    }
+
+    .host-domain {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    main {
+      padding: 40px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .page-title {
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .page-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    input {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      background-color: var(--surface-subtle);
+      border: 1px solid var(--border-control);
+      border-radius: 6px;
+      color: var(--text-primary);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus {
+      border-color: var(--accent-blue);
+    }
+
+    input[readonly] {
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    button {
+      height: 42px;
+      padding: 0 16px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary {
+      flex: 2;
+      background-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-blue-hover);
+    }
+
+    .btn-secondary {
+      flex: 1;
+      background-color: var(--surface-subtle);
+      border-color: var(--border-control);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background-color: #191c22;
+    }
+
+    .status-msg {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      min-height: 18px;
+    }
+
+    @media (max-width: 480px) {
+      .actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="https://luvhub.my.id" class="wordmark">LuvHub</a>
+      <span class="host-domain">luvhub.my.id</span>
+    </header>
+
+    <main>
+      <div>
+        <h1 class="page-title">Generator tautan</h1>
+        <p class="page-desc">Ubah tautan penyimpanan langsung menjadi tautan unduhan acak LuvHub.</p>
+      </div>
+
+      <div class="field">
+        <label for="rawUrl">Tautan penyimpanan asli</label>
+        <input type="url" id="rawUrl" placeholder="https://www.mediafire.com/file/...">
+      </div>
+
+      <div class="field">
+        <label for="resultUrl">Tautan unduhan LuvHub</label>
+        <input type="text" id="resultUrl" readonly placeholder="https://luvhub.my.id/download.html?id=...">
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" onclick="generateLink()">Buat tautan</button>
+        <button type="button" class="btn-secondary" onclick="copyLink()">Salin tautan</button>
+      </div>
+
+      <p class="status-msg" id="statusMsg"></p>
+    </main>
+  </div>
+
   <script>
-    const SECRET_KEY = "LuvHub2026"; // Kunci rahasia internal
+    const SECRET_KEY = "LuvHub2026";
 
     function encryptUrl(url) {
-      // Buat 4 karakter acak (salt) setiap kali generate
       const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
       let salt = '';
       for (let i = 0; i < 4; i++) {
@@ -16,7 +219,6 @@
         xored += String.fromCharCode(charCode);
       }
 
-      // Gabungkan salt + hasil enkripsi lalu ubah ke URL-safe Base64
       const combined = salt + xored;
       return btoa(combined).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     }
@@ -52,3 +254,5 @@
       });
     }
   </script>
+</body>
+</html>

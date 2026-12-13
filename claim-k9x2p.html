@@ -343,7 +343,33 @@
   </div>
 
   <script>
-    (function () {
+    (async function () {
+      const params = new URLSearchParams(window.location.search);
+      const hash = params.get('hash');
+
+      // Kalau tidak ada hash, langsung lempar balik ke getkey
+      if (!hash) {
+        window.location.replace('https://luvhub.my.id/getkey');
+        return;
+      }
+
+      let verifiedTicket = '';
+
+      try {
+        const vRes = await fetch('/api/key?hash=' + encodeURIComponent(hash));
+        const vData = await vRes.json();
+        if (!vRes.ok || !vData.ticket) {
+          window.location.replace('https://luvhub.my.id/getkey');
+          return;
+        }
+        verifiedTicket = vData.ticket;
+        window.history.replaceState({}, document.title, window.location.pathname);
+        document.body.style.display = 'flex';
+      } catch (_) {
+        window.location.replace('https://luvhub.my.id/getkey');
+        return;
+      }
+
       const statusText = document.getElementById('statusText');
       const deviceInput = document.getElementById('deviceInput');
       const generateBtn = document.getElementById('generateBtn');
@@ -371,7 +397,9 @@
         setStatus('Requesting key from server...', '');
 
         try {
-          const res = await fetch('/api/key?device=' + encodeURIComponent(dev));
+          const res = await fetch(
+            '/api/key?device=' + encodeURIComponent(dev) + '&ticket=' + encodeURIComponent(verifiedTicket)
+          );
           const data = await res.json();
           if (!res.ok || !data.key) {
             throw new Error(data.error || 'Failed to generate key.');

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -673,7 +673,7 @@
       </a>
       <div class="header-actions">
         <span class="host-domain">luvhub.my.id</span>
-        <a href="https://discord.gg/TWNdGg8KwY" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Discord LuvHub" title="Discord LuvHub">
+        <a href="https://discord.gg/TWNdGg8KwY" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Join LuvHub Discord" title="Join LuvHub Discord">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
           </svg>
@@ -683,8 +683,8 @@
 
     <main>
       <section class="page-header">
-        <h1 class="page-title">Upgrade ke LuvHub VIP</h1>
-        <p class="page-desc">Aktif otomatis lewat Device ID tanpa input key, bebas ulang Get Key 15 hari, badge VIP eksklusif di Launcher, dan tetap jalan offline.</p>
+        <h1 class="page-title">Upgrade to LuvHub VIP</h1>
+        <p class="page-desc">Auto-activated via Device ID with no key input required, no repeating 15-day Get Key, exclusive VIP badge in Launcher, and offline support.</p>
       </section>
 
       <div id="vipStatusBanner" class="vip-status-banner"></div>
@@ -692,20 +692,20 @@
       <!-- Step 1: Device ID -->
       <section class="section-card">
         <div class="section-label">
-          <span class="step-title">1. Device ID Anda</span>
+          <span class="step-title">1. Your Device ID</span>
           <span class="step-badge">AUTO-DETECT</span>
         </div>
         <div class="input-row">
-          <input type="text" id="deviceInput" class="input-field" placeholder="Tempel Device ID dari aplikasi (misal 50A7B910...)" autocomplete="off" spellcheck="false">
-          <button type="button" id="checkStatusBtn" class="btn-mini">Cek Status</button>
+          <input type="text" id="deviceInput" class="input-field" placeholder="Paste Device ID from the app (e.g. 50A7B910...)" autocomplete="off" spellcheck="false">
+          <button type="button" id="checkStatusBtn" class="btn-mini">Check Status</button>
         </div>
       </section>
 
-      <!-- Step 2: Pilih Paket -->
+      <!-- Step 2: Select Plan -->
       <section class="section-card">
         <div class="section-label">
-          <span class="step-title">2. Pilih Paket VIP</span>
-          <span class="step-badge">IDR • RM • ¥ • $</span>
+          <span class="step-title">2. Select VIP Plan</span>
+          <span class="step-badge">IDR - RM - ¥ - $</span>
         </div>
         <div class="plan-grid" id="planGrid">
           <button type="button" class="plan-item" data-plan="15d" data-idr="Rp 1.500" data-label="15 Days">
@@ -750,75 +750,75 @@
         </div>
       </section>
 
-      <!-- Step 3: Pembayaran -->
+      <!-- Step 3: Payment -->
       <section class="section-card">
         <div class="section-label">
-          <span class="step-title">3. Metode Pembayaran</span>
+          <span class="step-title">3. Payment Method</span>
           <span class="step-badge">QRIS / PAYPAL</span>
         </div>
 
         <div class="pay-tabs">
           <button type="button" id="tabQris" class="pay-tab is-active">QRIS</button>
-          <button type="button" id="tabPaypal" class="pay-tab is-disabled">PayPal <span class="soon-chip">Segera</span></button>
+          <button type="button" id="tabPaypal" class="pay-tab is-disabled">PayPal <span class="soon-chip">Soon</span></button>
         </div>
 
         <div id="qrisBox" class="qris-box">
           <div class="qris-summary">
-            <span id="selectedPlanText">Paket: Permanent</span>
+            <span id="selectedPlanText">Plan: Permanent</span>
             <span id="selectedIdrText" class="qris-amount">Rp 10.000</span>
           </div>
           <div class="qris-img-wrap">
             <img src="/qris.jpg" alt="QRIS LUVIEENN STORE">
           </div>
-          <p class="qris-meta">Scan QRIS <strong>LUVIEENN STORE</strong> (DANA, GoPay, OVO, ShopeePay, m-Banking) sesuai nominal paket di atas.</p>
-          <a href="/qris.jpg" download="QRIS-LuvHub-VIP.jpg" class="btn-secondary">Download Gambar QRIS</a>
+          <p class="qris-meta">Scan QRIS <strong>LUVIEENN STORE</strong> (DANA, GoPay, OVO, ShopeePay, Mobile Banking) for the exact amount shown above.</p>
+          <a href="/qris.jpg" download="QRIS-LuvHub-VIP.jpg" class="btn-secondary">Download QRIS Image</a>
         </div>
 
         <div id="paypalBox" class="paypal-box">
-          Pembayaran via <strong>PayPal</strong> sedang dalam tahap persiapan dan segera tersedia.<br>
-          Untuk saat ini silakan gunakan <strong>QRIS</strong> atau hubungi admin di <a href="https://discord.gg/TWNdGg8KwY" target="_blank" rel="noopener noreferrer" style="color: var(--gold);">Discord LuvHub</a>.
+          <strong>PayPal</strong> payment is currently being set up and will be available soon.<br>
+          For now, please use <strong>QRIS</strong> or contact admin on <a href="https://discord.gg/TWNdGg8KwY" target="_blank" rel="noopener noreferrer" style="color: var(--gold);">LuvHub Discord</a>.
         </div>
       </section>
 
-      <!-- Step 4: Upload Bukti -->
+      <!-- Step 4: Upload Payment Proof -->
       <section class="section-card">
         <div class="section-label">
-          <span class="step-title">4. Upload Bukti Pembayaran</span>
-          <span class="step-badge">LANGSUNG DI WEB</span>
+          <span class="step-title">4. Upload Payment Proof</span>
+          <span class="step-badge">DIRECT UPLOAD</span>
         </div>
 
         <div id="uploadZone" class="upload-zone">
           <input type="file" id="proofInput" accept="image/*">
-          <div class="upload-title">Klik atau seret screenshot bukti transfer ke sini</div>
-          <div class="upload-hint">Format JPG / PNG / WebP — otomatis dikompres agar cepat</div>
+          <div class="upload-title">Click or drag your payment screenshot here</div>
+          <div class="upload-hint">JPG / PNG / WebP - automatically compressed for fast upload</div>
         </div>
 
         <div id="previewWrap" class="preview-wrap">
-          <img id="previewImg" alt="Preview bukti pembayaran">
+          <img id="previewImg" alt="Payment proof preview">
           <div class="preview-bar">
-            <span id="previewName">bukti.jpg</span>
-            <button type="button" id="removeProofBtn" class="btn-link-danger">Ganti gambar</button>
+            <span id="previewName">proof.jpg</span>
+            <button type="button" id="removeProofBtn" class="btn-link-danger">Change image</button>
           </div>
         </div>
 
-        <input type="text" id="contactInput" class="input-field sans" placeholder="Kontak Anda (opsional, misal Discord / Telegram / WA)">
+        <input type="text" id="contactInput" class="input-field sans" placeholder="Your contact (optional, e.g. Discord / Telegram / WhatsApp)">
 
-        <button type="button" id="submitOrderBtn" class="btn-primary">Kirim Bukti Pembayaran</button>
+        <button type="button" id="submitOrderBtn" class="btn-primary">Submit Payment Proof</button>
         <p id="formStatus" class="form-status"></p>
 
         <div id="successCard" class="success-card">
-          <div class="success-title" id="successTitle">Bukti pembayaran berhasil dikirim!</div>
+          <div class="success-title" id="successTitle">Payment proof submitted!</div>
           <div class="success-body" id="successBody"></div>
         </div>
       </section>
 
       <section class="notes-section">
-        <h2 class="notes-title">Cara aktivasi setelah bayar</h2>
+        <h2 class="notes-title">Activation steps after payment</h2>
         <ul class="notes-list">
-          <li>Pastikan Device ID di langkah 1 sudah benar sesuai yang tampil di aplikasi.</li>
-          <li>Setelah admin memverifikasi bukti pembayaran dan menambahkan Device ID Anda, buka kembali aplikasi lalu klik <strong>Check VIP</strong> (atau restart aplikasi).</li>
-          <li>VIP aktif otomatis tanpa perlu memasukkan key apa pun, dan badge emas <strong>VIP</strong> akan muncul di Launcher.</li>
-          <li>Butuh bantuan cepat? Hubungi kami di <a href="https://discord.gg/TWNdGg8KwY" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary);">Discord LuvHub Community</a>.</li>
+          <li>Make sure the Device ID in Step 1 matches the Device ID shown in the app.</li>
+          <li>Once admin verifies your payment and approves your order, reopen the app and tap <strong>Check VIP</strong> (or restart the app).</li>
+          <li>VIP activates automatically with no key input required, and the gold <strong>VIP</strong> badge will appear in the Launcher.</li>
+          <li>Need help? Reach out on <a href="https://discord.gg/TWNdGg8KwY" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary);">LuvHub Community Discord</a>.</li>
         </ul>
       </section>
     </main>
@@ -831,7 +831,7 @@
 
   <script>
     (function () {
-      const PAYPAL_URL = ''; // Isi link PayPal.me di sini nanti saat PayPal sudah siap
+      const PAYPAL_URL = ''; // Add your PayPal.me link here when PayPal is ready
 
       const params = new URLSearchParams(window.location.search);
       const deviceInput = document.getElementById('deviceInput');
@@ -872,8 +872,8 @@
         tabPaypal.classList.remove('is-disabled');
         tabPaypal.innerHTML = 'PayPal';
         paypalBox.innerHTML = `
-          <p style="margin-bottom: 12px;">Bayar via <strong>PayPal</strong> sesuai nominal USD paket yang dipilih, lalu upload screenshot bukti di bawah.</p>
-          <a href="${PAYPAL_URL}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Buka PayPal</a>
+          <p style="margin-bottom: 12px;">Pay via <strong>PayPal</strong> according to the USD price of your selected plan, then upload the payment screenshot below.</p>
+          <a href="${PAYPAL_URL}" target="_blank" rel="noopener noreferrer" class="btn-secondary">Open PayPal</a>
         `;
       }
 
@@ -890,7 +890,7 @@
       }
 
       function updatePlanSummary() {
-        selectedPlanText.textContent = 'Paket: ' + selectedLabel;
+        selectedPlanText.textContent = 'Plan: ' + selectedLabel;
         selectedIdrText.textContent = selectedIdr;
       }
 
@@ -926,7 +926,7 @@
         if (!dev) {
           if (!silentIfNotFound) {
             vipStatusBanner.className = 'vip-status-banner is-expired';
-            vipStatusBanner.textContent = 'Masukkan Device ID terlebih dahulu untuk mengecek status VIP.';
+            vipStatusBanner.textContent = 'Please enter your Device ID first to check VIP status.';
           }
           return;
         }
@@ -970,21 +970,21 @@
             const safeExp = escapeHtml(foundActive.exp);
             vipStatusBanner.className = 'vip-status-banner is-active';
             vipStatusBanner.innerHTML = foundActive.plan === 'perm'
-              ? `<strong>★ VIP Aktif (${planLabel})</strong> — Device ID <code>${safeDev}</code> sudah terdaftar VIP permanen. Buka aplikasi dan klik <strong>Check VIP</strong>.`
-              : `<strong>★ VIP Aktif (${planLabel})</strong> — Device ID <code>${safeDev}</code> aktif hingga <strong>${safeExp}</strong>.`;
+              ? `<strong>VIP Active (${planLabel})</strong> - Device ID <code>${safeDev}</code> is registered for permanent VIP. Open the app and tap <strong>Check VIP</strong>.`
+              : `<strong>VIP Active (${planLabel})</strong> - Device ID <code>${safeDev}</code> is active until <strong>${safeExp}</strong>.`;
           } else if (foundExpired) {
             vipStatusBanner.className = 'vip-status-banner is-expired';
-            vipStatusBanner.innerHTML = `VIP untuk Device ID <code>${safeDev}</code> sudah berakhir (${escapeHtml(foundExpired.exp)}). Silakan perpanjang paket di bawah.`;
+            vipStatusBanner.innerHTML = `VIP for Device ID <code>${safeDev}</code> expired on ${escapeHtml(foundExpired.exp)}. Please renew your plan below.`;
           } else if (!silentIfNotFound) {
             vipStatusBanner.className = 'vip-status-banner is-expired';
-            vipStatusBanner.innerHTML = `Device ID <code>${safeDev}</code> belum terdaftar sebagai VIP.`;
+            vipStatusBanner.innerHTML = `Device ID <code>${safeDev}</code> is not registered as VIP yet.`;
           } else {
             vipStatusBanner.className = 'vip-status-banner';
           }
         } catch (_) {
           if (!silentIfNotFound) {
             vipStatusBanner.className = 'vip-status-banner is-expired';
-            vipStatusBanner.textContent = 'Gagal mengecek status VIP. Coba lagi.';
+            vipStatusBanner.textContent = 'Failed to check VIP status. Please try again.';
           }
         }
       }
@@ -997,10 +997,10 @@
       function compressImageFile(file) {
         return new Promise((resolve, reject) => {
           const reader = new FileReader();
-          reader.onerror = () => reject(new Error('Gagal membaca file gambar.'));
+          reader.onerror = () => reject(new Error('Failed to read image file.'));
           reader.onload = () => {
             const img = new Image();
-            img.onerror = () => reject(new Error('File bukan gambar yang valid.'));
+            img.onerror = () => reject(new Error('Invalid image file.'));
             img.onload = () => {
               const maxDim = 1280;
               let w = img.width;
@@ -1031,20 +1031,20 @@
       async function handleFileSelect(file) {
         if (!file) return;
         if (!file.type || !file.type.startsWith('image/')) {
-          setFormStatus('Harap pilih file gambar (JPG / PNG / WebP).', 'is-error');
+          setFormStatus('Please select an image file (JPG / PNG / WebP).', 'is-error');
           return;
         }
-        setFormStatus('Memproses gambar bukti...', '');
+        setFormStatus('Processing image...', '');
         try {
           compressedProofDataUrl = await compressImageFile(file);
           previewImg.src = compressedProofDataUrl;
           previewName.textContent = file.name;
           uploadZone.style.display = 'none';
           previewWrap.classList.add('is-visible');
-          setFormStatus('Bukti siap dikirim.', 'is-success');
+          setFormStatus('Payment proof ready to submit.', 'is-success');
         } catch (err) {
           compressedProofDataUrl = '';
-          setFormStatus(err.message || 'Gagal memproses gambar.', 'is-error');
+          setFormStatus(err.message || 'Failed to process image.', 'is-error');
         }
       }
 
@@ -1080,18 +1080,18 @@
       submitOrderBtn.addEventListener('click', async () => {
         const dev = deviceInput.value.trim().toUpperCase();
         if (!dev || dev.length < 4) {
-          setFormStatus('Masukkan Device ID Anda terlebih dahulu.', 'is-error');
+          setFormStatus('Please enter your Device ID first.', 'is-error');
           deviceInput.focus();
           return;
         }
         if (!compressedProofDataUrl) {
-          setFormStatus('Harap upload screenshot bukti pembayaran terlebih dahulu.', 'is-error');
+          setFormStatus('Please upload your payment proof screenshot first.', 'is-error');
           return;
         }
 
         submitOrderBtn.disabled = true;
-        submitOrderBtn.textContent = 'Mengirim bukti...';
-        setFormStatus('Mengunggah bukti pembayaran ke server...', '');
+        submitOrderBtn.textContent = 'Submitting...';
+        setFormStatus('Uploading payment proof...', '');
         successCard.classList.remove('is-visible');
 
         try {
@@ -1108,23 +1108,23 @@
           });
           const data = await res.json();
           if (!res.ok || !data.ok) {
-            throw new Error(data.error || 'Gagal mengirim bukti pembayaran.');
+            throw new Error(data.error || 'Failed to submit payment proof.');
           }
-          setFormStatus('Terkirim!', 'is-success');
-          successTitle.textContent = `Bukti Terkirim — ${data.orderId}`;
+          setFormStatus('Submitted!', 'is-success');
+          successTitle.textContent = `Payment Proof Submitted - ${data.orderId}`;
           successBody.innerHTML =
-            `Device ID <strong>${escapeHtml(data.deviceId)}</strong> (${escapeHtml(data.plan)}) sudah masuk antrean verifikasi admin.<br>` +
-            `Setelah disetujui, buka aplikasi GTA V Mod lalu klik <strong>Check VIP</strong> untuk aktivasi otomatis.`;
+            `Device ID <strong>${escapeHtml(data.deviceId)}</strong> (${escapeHtml(data.plan)}) has been queued for admin verification.<br>` +
+            `Once approved, open the GTA V Mod app and tap <strong>Check VIP</strong> for automatic activation.`;
           successCard.classList.add('is-visible');
           compressedProofDataUrl = '';
           proofInput.value = '';
           previewWrap.classList.remove('is-visible');
           uploadZone.style.display = 'block';
         } catch (err) {
-          setFormStatus(err.message || 'Terjadi kesalahan saat mengirim.', 'is-error');
+          setFormStatus(err.message || 'An error occurred while submitting.', 'is-error');
         } finally {
           submitOrderBtn.disabled = false;
-          submitOrderBtn.textContent = 'Kirim Bukti Pembayaran';
+          submitOrderBtn.textContent = 'Submit Payment Proof';
         }
       });
 

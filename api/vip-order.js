@@ -12,7 +12,7 @@ function computeExpiryJakarta(days) {
 }
 
 function nowJakartaString() {
-  return new Intl.DateTimeFormat('id-ID', {
+  return new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Jakarta',
     dateStyle: 'medium',
     timeStyle: 'short'
@@ -44,17 +44,17 @@ export default async function handler(req, res) {
   const proofDataUrl = String(body.proofDataUrl || '').trim();
 
   if (!deviceId || !/^[A-Z0-9_-]{4,48}$/.test(deviceId)) {
-    return res.status(400).json({ error: 'Device ID tidak valid. Salin langsung dari aplikasi.' });
+    return res.status(400).json({ error: 'Invalid Device ID. Please copy it directly from the app.' });
   }
 
   const plan = PLANS[planKey];
   if (!plan) {
-    return res.status(400).json({ error: 'Paket VIP tidak valid.' });
+    return res.status(400).json({ error: 'Invalid VIP plan selected.' });
   }
 
   const match = proofDataUrl.match(/^data:(image\/(jpeg|jpg|png|webp));base64,([A-Za-z0-9+/=]+)$/);
   if (!match) {
-    return res.status(400).json({ error: 'Harap upload bukti pembayaran berupa gambar (JPG/PNG/WebP).' });
+    return res.status(400).json({ error: 'Please upload a valid image file (JPG/PNG/WebP).' });
   }
 
   const mimeType = match[1] === 'image/jpg' ? 'image/jpeg' : match[1];
@@ -62,7 +62,7 @@ export default async function handler(req, res) {
   const imgBuffer = Buffer.from(match[3], 'base64');
 
   if (imgBuffer.length < 100 || imgBuffer.length > 3 * 1024 * 1024) {
-    return res.status(400).json({ error: 'Ukuran gambar bukti tidak valid (maksimal 3 MB).' });
+    return res.status(400).json({ error: 'Invalid image file size (maximum 3 MB).' });
   }
 
   const orderId = 'VIP-' + Date.now().toString(36).toUpperCase().slice(-6);
@@ -83,7 +83,7 @@ export default async function handler(req, res) {
 
   if (!hasBotDelivery && !hasWebhookDelivery && !hasTgDelivery) {
     return res.status(503).json({
-      error: 'Channel penerima order belum dikonfigurasi admin di Vercel (DISCORD_BOT_TOKEN + DISCORD_VIP_CHANNEL_ID).',
+      error: 'Order receiver is not configured on the server yet. Please contact admin on Discord.',
       needsSetup: true,
       orderId
     });
@@ -91,35 +91,34 @@ export default async function handler(req, res) {
 
   const fileName = `${orderId}_${deviceId}.${ext}`;
   const embed = {
-    title: `★ VIP Order: ${plan.label}`,
+    title: `VIP Order: ${plan.label}`,
     color: 0xf5c542,
     fields: [
       { name: 'Order ID', value: `\`${orderId}\``, inline: true },
-      { name: 'Paket', value: `${plan.label} (\`${planKey}\`)`, inline: true },
-      { name: 'Metode', value: paymentMethod, inline: true },
-      { name: 'Harga', value: plan.price, inline: false },
+      { name: 'Plan', value: `${plan.label} (\`${planKey}\`)`, inline: true },
+      { name: 'Method', value: paymentMethod, inline: true },
+      { name: 'Price', value: plan.price, inline: false },
       { name: 'Device ID', value: `\`${deviceId}\``, inline: false },
-      { name: 'Kontak Pembeli', value: contact || '-', inline: true },
-      { name: 'Waktu', value: nowJakartaString(), inline: true },
+      { name: 'Buyer Contact', value: contact || '-', inline: true },
+      { name: 'Time', value: nowJakartaString(), inline: true },
       {
-        name: `Entry vip.json (grup "${planKey}")`,
+        name: `vip.json entry (group "${planKey}")`,
         value: '```json\n' + vipJsonSnippet + '\n```',
         inline: false
       }
     ],
     image: { url: `attachment://${fileName}` },
-    footer: { text: 'Status: MENUNGGU VERIFIKASI ADMIN' }
+    footer: { text: 'Status: PENDING ADMIN VERIFICATION' }
   };
 
   let delivered = false;
   let lastErr = '';
 
-  // Mode 1 (Preferred): Discord Bot API with interactive Approve / Reject buttons
   if (hasBotDelivery) {
     try {
       const form = new FormData();
       const payload = {
-        content: `**Order VIP Baru — ${orderId}** (klik tombol di bawah untuk Approve otomatis ke \`vip.json\`)`,
+        content: `**New VIP Order - ${orderId}** (click below to approve automatically to \`vip.json\`)`,
         embeds: [embed],
         components: [
           {
@@ -128,13 +127,13 @@ export default async function handler(req, res) {
               {
                 type: 2,
                 style: 3,
-                label: '✅ Approve VIP',
+                label: 'Approve VIP',
                 custom_id: `luv_vip:ok:${planKey}:${deviceId}:${orderId}`
               },
               {
                 type: 2,
                 style: 4,
-                label: '❌ Reject',
+                label: 'Reject',
                 custom_id: `luv_vip:no:${planKey}:${deviceId}:${orderId}`
               }
             ]
@@ -160,12 +159,11 @@ export default async function handler(req, res) {
     }
   }
 
-  // Mode 2 (Fallback): Discord Webhook
   if (!delivered && hasWebhookDelivery) {
     try {
       const form = new FormData();
       const payload = {
-        content: `**Order VIP Baru — ${orderId}**`,
+        content: `**New VIP Order - ${orderId}**`,
         embeds: [embed]
       };
       form.append('payload_json', JSON.stringify(payload));
@@ -182,20 +180,19 @@ export default async function handler(req, res) {
     }
   }
 
-  // Mode 3 (Optional): Telegram Bot
   if (hasTgDelivery) {
     try {
       const form = new FormData();
       const caption = [
-        `★ ORDER VIP BARU (${orderId})`,
-        `Paket: ${plan.label} (${planKey})`,
-        `Harga: ${plan.price}`,
-        `Metode: ${paymentMethod}`,
+        `NEW VIP ORDER (${orderId})`,
+        `Plan: ${plan.label} (${planKey})`,
+        `Price: ${plan.price}`,
+        `Method: ${paymentMethod}`,
         `Device ID: ${deviceId}`,
-        `Kontak: ${contact || '-'}`,
-        `Waktu: ${nowJakartaString()}`,
+        `Contact: ${contact || '-'}`,
+        `Time: ${nowJakartaString()}`,
         ``,
-        `Entry vip.json ("${planKey}"):`,
+        `vip.json entry ("${planKey}"):`,
         vipJsonSnippet
       ].join('\n');
 
@@ -219,7 +216,7 @@ export default async function handler(req, res) {
 
   if (!delivered) {
     return res.status(502).json({
-      error: 'Gagal mengirim bukti ke admin (' + (lastErr || 'unknown') + '). Coba lagi atau hubungi Discord LuvHub.'
+      error: 'Failed to deliver proof to admin (' + (lastErr || 'unknown') + '). Please try again or contact LuvHub Discord.'
     });
   }
 

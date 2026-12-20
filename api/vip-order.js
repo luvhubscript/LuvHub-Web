@@ -43,7 +43,7 @@ export default async function handler(req, res) {
   const contact = String(body.contact || '').trim().slice(0, 80);
   const proofDataUrl = String(body.proofDataUrl || '').trim();
 
-  if (!deviceId || !/^[A-Z0-9_-]{4,64}$/.test(deviceId)) {
+  if (!deviceId || !/^[A-Z0-9_-]{4,48}$/.test(deviceId)) {
     return res.status(400).json({ error: 'Device ID tidak valid. Salin langsung dari aplikasi.' });
   }
 
@@ -71,48 +71,102 @@ export default async function handler(req, res) {
     ? `"${deviceId}"`
     : `{ "device_id": "${deviceId}", "exp": "${expDate}" }`;
 
-  const discordWebhook = process.env.DISCORD_VIP_WEBHOOK || '';
-  const tgToken = process.env.TG_BOT_TOKEN || '';
-  const tgChatId = process.env.TG_CHAT_ID || '';
+  const botToken = (process.env.DISCORD_BOT_TOKEN || '').trim();
+  const vipChannelId = (process.env.DISCORD_VIP_CHANNEL_ID || '').trim();
+  const discordWebhook = (process.env.DISCORD_VIP_WEBHOOK || '').trim();
+  const tgToken = (process.env.TG_BOT_TOKEN || '').trim();
+  const tgChatId = (process.env.TG_CHAT_ID || '').trim();
 
-  if (!discordWebhook && !(tgToken && tgChatId)) {
+  const hasBotDelivery = Boolean(botToken && vipChannelId);
+  const hasWebhookDelivery = Boolean(discordWebhook);
+  const hasTgDelivery = Boolean(tgToken && tgChatId);
+
+  if (!hasBotDelivery && !hasWebhookDelivery && !hasTgDelivery) {
     return res.status(503).json({
-      error: 'Upload penerima belum dikonfigurasi admin (set DISCORD_VIP_WEBHOOK atau TG_BOT_TOKEN + TG_CHAT_ID di Vercel).',
+      error: 'Channel penerima order belum dikonfigurasi admin di Vercel (DISCORD_BOT_TOKEN + DISCORD_VIP_CHANNEL_ID).',
       needsSetup: true,
       orderId
     });
   }
 
   const fileName = `${orderId}_${deviceId}.${ext}`;
+  const embed = {
+    title: `★ VIP Order: ${plan.label}`,
+    color: 0xf5c542,
+    fields: [
+      { name: 'Order ID', value: `\`${orderId}\``, inline: true },
+      { name: 'Paket', value: `${plan.label} (\`${planKey}\`)`, inline: true },
+      { name: 'Metode', value: paymentMethod, inline: true },
+      { name: 'Harga', value: plan.price, inline: false },
+      { name: 'Device ID', value: `\`${deviceId}\``, inline: false },
+      { name: 'Kontak Pembeli', value: contact || '-', inline: true },
+      { name: 'Waktu', value: nowJakartaString(), inline: true },
+      {
+        name: `Entry vip.json (grup "${planKey}")`,
+        value: '```json\n' + vipJsonSnippet + '\n```',
+        inline: false
+      }
+    ],
+    image: { url: `attachment://${fileName}` },
+    footer: { text: 'Status: MENUNGGU VERIFIKASI ADMIN' }
+  };
+
   let delivered = false;
   let lastErr = '';
 
-  if (discordWebhook) {
+  // Mode 1 (Preferred): Discord Bot API with interactive Approve / Reject buttons
+  if (hasBotDelivery) {
+    try {
+      const form = new FormData();
+      const payload = {
+        content: `**Order VIP Baru — ${orderId}** (klik tombol di bawah untuk Approve otomatis ke \`vip.json\`)`,
+        embeds: [embed],
+        components: [
+          {
+            type: 1,
+            components: [
+              {
+                type: 2,
+                style: 3,
+                label: '✅ Approve VIP',
+                custom_id: `luv_vip:ok:${planKey}:${deviceId}:${orderId}`
+              },
+              {
+                type: 2,
+                style: 4,
+                label: '❌ Reject',
+                custom_id: `luv_vip:no:${planKey}:${deviceId}:${orderId}`
+              }
+            ]
+          }
+        ]
+      };
+      form.append('payload_json', JSON.stringify(payload));
+      form.append('files[0]', new Blob([imgBuffer], { type: mimeType }), fileName);
+
+      const dRes = await fetch(`https://discord.com/api/v10/channels/${encodeURIComponent(vipChannelId)}/messages`, {
+        method: 'POST',
+        headers: { Authorization: `Bot ${botToken}` },
+        body: form
+      });
+      if (dRes.ok) {
+        delivered = true;
+      } else {
+        const errTxt = await dRes.text().catch(() => '');
+        lastErr = `Discord Bot HTTP ${dRes.status}${errTxt ? ': ' + errTxt.slice(0, 120) : ''}`;
+      }
+    } catch (err) {
+      lastErr = err && err.message ? err.message : 'Discord Bot API error';
+    }
+  }
+
+  // Mode 2 (Fallback): Discord Webhook
+  if (!delivered && hasWebhookDelivery) {
     try {
       const form = new FormData();
       const payload = {
         content: `**Order VIP Baru — ${orderId}**`,
-        embeds: [
-          {
-            title: `★ VIP Order: ${plan.label}`,
-            color: 0xf5c542,
-            fields: [
-              { name: 'Order ID', value: `\`${orderId}\``, inline: true },
-              { name: 'Paket', value: `${plan.label} (\`${planKey}\`)`, inline: true },
-              { name: 'Metode', value: paymentMethod, inline: true },
-              { name: 'Harga', value: plan.price, inline: false },
-              { name: 'Device ID', value: `\`${deviceId}\``, inline: false },
-              { name: 'Kontak Pembeli', value: contact || '-', inline: true },
-              { name: 'Waktu', value: nowJakartaString(), inline: true },
-              {
-                name: `Copy ke vip.json → grup "${planKey}"`,
-                value: '```json\n' + vipJsonSnippet + '\n```',
-                inline: false
-              }
-            ],
-            image: { url: `attachment://${fileName}` }
-          }
-        ]
+        embeds: [embed]
       };
       form.append('payload_json', JSON.stringify(payload));
       form.append('files[0]', new Blob([imgBuffer], { type: mimeType }), fileName);
@@ -121,14 +175,15 @@ export default async function handler(req, res) {
       if (dRes.ok) {
         delivered = true;
       } else {
-        lastErr = `Discord HTTP ${dRes.status}`;
+        lastErr = `Discord Webhook HTTP ${dRes.status}`;
       }
     } catch (err) {
       lastErr = err && err.message ? err.message : 'Discord webhook error';
     }
   }
 
-  if (tgToken && tgChatId) {
+  // Mode 3 (Optional): Telegram Bot
+  if (hasTgDelivery) {
     try {
       const form = new FormData();
       const caption = [
@@ -164,7 +219,7 @@ export default async function handler(req, res) {
 
   if (!delivered) {
     return res.status(502).json({
-      error: 'Gagal mengirim bukti ke admin (' + (lastErr || 'unknown') + '). Coba lagi atau kirim lewat Discord.'
+      error: 'Gagal mengirim bukti ke admin (' + (lastErr || 'unknown') + '). Coba lagi atau hubungi Discord LuvHub.'
     });
   }
 

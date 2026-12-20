@@ -1,5 +1,17 @@
 {
   "redirects": [
     { "source": "/getkey", "destination": "https://link-target.net/2510979/liqvDYh0er0p", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/vip", "destination": "/vip.html" }
+  ],
+  "headers": [
+    {
+      "source": "/vip.json",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store, no-cache, must-revalidate" },
+        { "key": "Access-Control-Allow-Origin", "value": "*" }
+      ]
+    }
   ]
 }

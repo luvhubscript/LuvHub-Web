@@ -720,13 +720,13 @@
       var spring = { type: 'spring', stiffness: 260, damping: 26 };
 
       // Hero entrance
-      animate('.hero-desc', { opacity: [0, 1], y: [14, 0] }, { duration: 0.55, ease: 'easeOut' });
-      animate('.hero-logo', { opacity: [0, 1], y: [22, 0], scale: [0.96, 1] }, Object.assign({ delay: 0.08 }, spring));
-      animate('.hero-info-item', { opacity: [0, 1], y: [16, 0] }, { delay: stagger(0.09, { startDelay: 0.22 }), duration: 0.5, ease: 'easeOut' });
+      animate('.hero-desc', { opacity: [0, 1], y: [18, 0], scale: [0.985, 1], filter: ['blur(8px)', 'blur(0px)'] }, { duration: 0.9, ease: [0.22, 1, 0.36, 1] });
+      animate('.hero-logo', { opacity: [0, 1], y: [18, 0], scale: [0.985, 1], filter: ['blur(8px)', 'blur(0px)'] }, { delay: 0.12, duration: 0.9, ease: [0.22, 1, 0.36, 1] });
+      animate('.hero-info-item', { opacity: [0, 1], y: [18, 0], scale: [0.985, 1], filter: ['blur(8px)', 'blur(0px)'] }, { delay: stagger(0.12, { startDelay: 0.24 }), duration: 0.9, ease: [0.22, 1, 0.36, 1] });
 
       // Sections reveal as they scroll into view
       inView('[data-motion-reveal]', function (element) {
-        animate(element, { opacity: [0, 1], y: [26, 0] }, { duration: 0.6, ease: [0.22, 1, 0.36, 1] });
+        animate(element, { opacity: [0, 1], y: [18, 0], scale: [0.985, 1], filter: ['blur(8px)', 'blur(0px)'] }, { duration: 0.9, ease: [0.22, 1, 0.36, 1] });
       }, { amount: 0.18 });
 
       // Tactile press feedback on the primary button

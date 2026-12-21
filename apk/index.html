@@ -16,6 +16,17 @@
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script>
+    // Hide animated elements only until Motion loads; if the CDN is slow or
+    // unreachable, the timeout reveals everything so content is never stuck.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('motion');
+      window.setTimeout(function () {
+        if (!window.__luvhubMotionReady) document.documentElement.classList.remove('motion');
+      }, 1200);
+    }
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     /* Theme follows download.html and vip.html */
@@ -361,6 +372,12 @@
       .host-domain { display: none; }
       .btn-row { grid-template-columns: 1fr; }
     }
+
+    /* Motion (motion.dev) entrance states; removed automatically if the
+       library fails to load, and never applied for reduced-motion users. */
+    html.motion .page-header > *,
+    html.motion main > section:not(.page-header),
+    html.motion main > article { opacity: 0; }
   </style>
 </head>
 <body>
@@ -641,6 +658,38 @@
         if (e.key === 'Escape') setOpen(false);
       });
     })();
+  </script>
+
+  <script type="module">
+    // Motion 15.0.3 (formerly Framer Motion), vanilla JS build via CDN.
+    // https://github.com/motiondivision/motion
+    import { animate, inView, stagger } from 'https://cdn.jsdelivr.net/npm/motion@15.0.3/+esm';
+
+    window.__luvhubMotionReady = true;
+
+    if (document.documentElement.classList.contains('motion')) {
+      var spring = { type: 'spring', stiffness: 260, damping: 26 };
+
+      // Page title and description entrance
+      animate('.page-header > *', { opacity: [0, 1], y: [16, 0] }, { delay: stagger(0.09), duration: 0.55, ease: 'easeOut' });
+
+      // Cards and sections reveal as they scroll into view
+      inView('main > section:not(.page-header), main > article', function (element) {
+        animate(element, { opacity: [0, 1], y: [26, 0] }, { duration: 0.6, ease: [0.22, 1, 0.36, 1] });
+      }, { amount: 0.15 });
+
+      // Tactile press feedback on buttons
+      document.querySelectorAll('.btn-primary, .btn-secondary').forEach(function (button) {
+        button.addEventListener('pointerdown', function () {
+          animate(button, { scale: 0.97 }, { duration: 0.12, ease: 'easeOut' });
+        });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (eventName) {
+          button.addEventListener(eventName, function () {
+            animate(button, { scale: 1 }, spring);
+          });
+        });
+      });
+    }
   </script>
 </body>
 </html>

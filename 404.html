@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found - LuvHub</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0c0e">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0c0e; --surface: #131519; --border: #1e2026; --border-control: #2a2d36;
+      --text-primary: #f4f5f7; --text-secondary: #9aa0ab; --text-tertiary: #636975;
+      --accent-blue: #2563eb; --accent-blue-hover: #1d4ed8; --gold: #f5c542;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg); color: var(--text-primary); line-height: 1.6;
+      min-height: 100vh; display: flex; flex-direction: column; align-items: center; padding: 0 20px;
+    }
+    .container { width: 100%; max-width: 560px; display: flex; flex-direction: column; flex: 1; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background-color: var(--bg);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0 12px; border-bottom: 1px solid var(--border);
+    }
+    .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center;
+      background: linear-gradient(135deg, var(--accent-blue), #1e40af); color: #fff; font-weight: 700;
+    }
+    .header-logo { height: 44px; width: auto; display: block; }
+    .wordmark { font-size: 17px; font-weight: 700; letter-spacing: -0.025em; }
+    .host-domain { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text-tertiary); }
+    main { padding: 72px 0 40px; text-align: center; }
+    .code { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--gold); letter-spacing: 0.08em; }
+    h1 { margin-top: 12px; font-size: 30px; font-weight: 700; letter-spacing: -0.025em; }
+    .desc { margin-top: 12px; font-size: 14.5px; color: var(--text-secondary); }
+    .actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; min-height: 46px;
+      padding: 0 22px; border-radius: 9px; font-size: 14px; font-weight: 600;
+      text-decoration: none; border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--accent-blue); color: #fff; }
+    .btn-primary:hover { background: var(--accent-blue-hover); }
+    .btn-ghost { background: var(--surface); border-color: var(--border-control); color: var(--text-primary); }
+    footer {
+      margin-top: auto; padding: 24px 0 32px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; font-size: 12px; color: var(--text-tertiary);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a href="/" class="brand" aria-label="LuvHub, home">
+        <img class="header-logo" src="/images/luvhub-mark.svg" alt="LuvHub" width="264" height="263">
+      </a>
+      <span class="host-domain">luvhub.my.id</span>
+    </header>
+    <main>
+      <p class="code">404</p>
+      <h1>Page Not Found</h1>
+      <p class="desc">The link you opened may have been moved, deleted, or mistyped. Return home to download the latest version.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/">Go Home</a>
+        <a class="btn btn-ghost" href="/vip">VIP Page</a>
+        <a class="btn btn-ghost" href="https://discord.gg/TWNdGg8KwY" target="_blank" rel="noopener noreferrer">Discord</a>
+      </div>
+    </main>
+    <footer>
+      <span>&copy; 2026 LuvHub</span>
+      <span>luvhub.my.id</span>
+    </footer>
+  </div>
+</body>
+</html>

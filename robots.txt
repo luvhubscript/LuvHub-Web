@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /generator.html
+Disallow: /claim-k9x2p.html

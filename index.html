@@ -16,6 +16,17 @@
   <meta name="twitter:card" content="summary">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <script>
+    // Hide animated elements only until Motion loads; if the CDN is slow or
+    // unreachable, the timeout reveals everything so content is never stuck.
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('motion');
+      window.setTimeout(function () {
+        if (!window.__luvhubMotionReady) document.documentElement.classList.remove('motion');
+      }, 1200);
+    }
+  </script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
     /* Theme follows download.html and vip.html */
@@ -468,6 +479,13 @@
       .host-domain { display: none; }
       .btn-row { grid-template-columns: 1fr; }
     }
+
+    /* Motion (motion.dev) entrance states; removed automatically if the
+       library fails to load, and never applied for reduced-motion users. */
+    html.motion .hero-desc,
+    html.motion .hero-logo,
+    html.motion .hero-info-item,
+    html.motion [data-motion-reveal] { opacity: 0; }
   </style>
 </head>
 <body>
@@ -530,7 +548,7 @@
       </section>
 
       <!-- About -->
-      <section class="section-card">
+      <section class="section-card" data-motion-reveal>
         <div class="section-label">
           <span class="step-title">About LuvHub</span>
         </div>
@@ -540,7 +558,7 @@
       </section>
 
       <!-- LuvHub releases: swipe the images, no frame -->
-      <section id="aplikasi">
+      <section id="aplikasi" data-motion-reveal>
         <div class="apps-head">
           <span class="step-title">LuvHub Releases</span>
           <span class="step-badge" id="apkMeta">SWIPE</span>
@@ -561,7 +579,7 @@
       </section>
 
       <!-- FAQ -->
-      <section>
+      <section data-motion-reveal>
         <div class="section-label" style="margin-bottom: 14px;">
           <span class="step-title">Frequently Asked Questions</span>
         </div>
@@ -689,6 +707,40 @@
         if (e.key === 'Escape') setOpen(false);
       });
     })();
+  </script>
+
+  <script type="module">
+    // Motion 15.0.3 (formerly Framer Motion), vanilla JS build via CDN.
+    // https://github.com/motiondivision/motion
+    import { animate, inView, stagger } from 'https://cdn.jsdelivr.net/npm/motion@15.0.3/+esm';
+
+    window.__luvhubMotionReady = true;
+
+    if (document.documentElement.classList.contains('motion')) {
+      var spring = { type: 'spring', stiffness: 260, damping: 26 };
+
+      // Hero entrance
+      animate('.hero-desc', { opacity: [0, 1], y: [14, 0] }, { duration: 0.55, ease: 'easeOut' });
+      animate('.hero-logo', { opacity: [0, 1], y: [22, 0], scale: [0.96, 1] }, Object.assign({ delay: 0.08 }, spring));
+      animate('.hero-info-item', { opacity: [0, 1], y: [16, 0] }, { delay: stagger(0.09, { startDelay: 0.22 }), duration: 0.5, ease: 'easeOut' });
+
+      // Sections reveal as they scroll into view
+      inView('[data-motion-reveal]', function (element) {
+        animate(element, { opacity: [0, 1], y: [26, 0] }, { duration: 0.6, ease: [0.22, 1, 0.36, 1] });
+      }, { amount: 0.18 });
+
+      // Tactile press feedback on the primary button
+      document.querySelectorAll('.btn-primary').forEach(function (button) {
+        button.addEventListener('pointerdown', function () {
+          animate(button, { scale: 0.97 }, { duration: 0.12, ease: 'easeOut' });
+        });
+        ['pointerup', 'pointerleave', 'pointercancel'].forEach(function (eventName) {
+          button.addEventListener(eventName, function () {
+            animate(button, { scale: 1 }, spring);
+          });
+        });
+      });
+    }
   </script>
 </body>
 </html>

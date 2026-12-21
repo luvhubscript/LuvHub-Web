@@ -167,6 +167,20 @@
       color: var(--text-tertiary);
     }
 
+
+    .ad-slot {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 250px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .ad-slot:empty {
+      display: none;
+    }
+
     .notes-section {
       padding-top: 28px;
       border-top: 1px solid var(--border);
@@ -238,6 +252,20 @@
         <p class="status-text" id="statusText">Memverifikasi tautan</p>
         <h1 class="file-name" id="fileName">Memuat informasi berkas</h1>
       </section>
+      <!-- Adsterra banner 300x250 -->
+      <div class="ad-slot" id="adSlotTop">
+        <script>
+          atOptions = {
+            'key' : '1192c6ce516f4ceae445df00979f2359',
+            'format' : 'iframe',
+            'height' : 250,
+            'width' : 300,
+            'params' : {}
+          };
+        </script>
+        <script data-cfasync="false" src="https://bellnewyork.org/22/1192c6ce516f4ceae445df00979f2359"></script>
+      </div>
+
 
       <section class="action-block">
         <button type="button" id="downloadBtn" class="btn-download" disabled>

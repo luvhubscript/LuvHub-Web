@@ -91,7 +91,7 @@ export default async function handler(req, res) {
 
   const fileName = `${orderId}_${deviceId}.${ext}`;
   const embed = {
-    title: `VIP Order: ${plan.label}`,
+    title: `VIP Order • ${plan.label}`,
     color: 0xf5c542,
     fields: [
       { name: 'Order ID', value: `\`${orderId}\``, inline: true },
@@ -99,17 +99,14 @@ export default async function handler(req, res) {
       { name: 'Method', value: paymentMethod, inline: true },
       { name: 'Price', value: plan.price, inline: false },
       { name: 'Device ID', value: `\`${deviceId}\``, inline: false },
-      { name: 'Buyer Contact', value: contact || '-', inline: true },
-      { name: 'Time', value: nowJakartaString(), inline: true },
-      {
-        name: `vip.json entry (group "${planKey}")`,
-        value: '```json\n' + vipJsonSnippet + '\n```',
-        inline: false
-      }
+      { name: 'Contact', value: contact || '-', inline: true },
+      { name: 'Time', value: nowJakartaString(), inline: true }
     ],
     image: { url: `attachment://${fileName}` },
-    footer: { text: 'Status: PENDING ADMIN VERIFICATION' }
+    footer: { text: 'Status: PENDING VERIFICATION' }
   };
+
+  const attachmentsMeta = [{ id: 0, filename: fileName }];
 
   let delivered = false;
   let lastErr = '';
@@ -118,8 +115,9 @@ export default async function handler(req, res) {
     try {
       const form = new FormData();
       const payload = {
-        content: `**New VIP Order - ${orderId}** (click below to approve automatically to \`vip.json\`)`,
+        content: `**New VIP Order — ${orderId}**`,
         embeds: [embed],
+        attachments: attachmentsMeta,
         components: [
           {
             type: 1,
@@ -163,8 +161,9 @@ export default async function handler(req, res) {
     try {
       const form = new FormData();
       const payload = {
-        content: `**New VIP Order - ${orderId}**`,
-        embeds: [embed]
+        content: `**New VIP Order — ${orderId}**`,
+        embeds: [embed],
+        attachments: attachmentsMeta
       };
       form.append('payload_json', JSON.stringify(payload));
       form.append('files[0]', new Blob([imgBuffer], { type: mimeType }), fileName);

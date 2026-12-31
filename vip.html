@@ -425,6 +425,45 @@
       border-radius: 4px;
     }
 
+    .qris-custom {
+      width: 100%;
+    }
+
+    .qris-custom label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .qris-custom label span {
+      color: var(--text-tertiary);
+    }
+
+    .qris-custom-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qris-custom-row .qris-custom-prefix {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .qris-custom-hint {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .qris-custom-hint.is-error {
+      color: var(--text-error);
+    }
+
     .qris-meta {
       font-size: 12px;
       color: var(--text-secondary);
@@ -708,7 +747,7 @@
           <span class="step-badge">IDR - RM - ¥ - $</span>
         </div>
         <div class="plan-grid" id="planGrid">
-          <button type="button" class="plan-item" data-plan="15d" data-idr="Rp 1.500" data-label="15 Days">
+          <button type="button" class="plan-item" data-plan="15d" data-idr="Rp 1.500" data-amount="1500" data-label="15 Days">
             <span class="plan-left">
               <span class="plan-radio"></span>
               <span class="plan-name">15 Days</span>
@@ -716,7 +755,7 @@
             <span class="plan-prices">Rp 1.500 • RM 0.50 • ¥0.70 • $0.10</span>
           </button>
 
-          <button type="button" class="plan-item" data-plan="30d" data-idr="Rp 3.000" data-label="30 Days">
+          <button type="button" class="plan-item" data-plan="30d" data-idr="Rp 3.000" data-amount="3000" data-label="30 Days">
             <span class="plan-left">
               <span class="plan-radio"></span>
               <span class="plan-name">30 Days</span>
@@ -724,7 +763,7 @@
             <span class="plan-prices">Rp 3.000 • RM 0.90 • ¥1.40 • $0.20</span>
           </button>
 
-          <button type="button" class="plan-item" data-plan="60d" data-idr="Rp 5.000" data-label="60 Days">
+          <button type="button" class="plan-item" data-plan="60d" data-idr="Rp 5.000" data-amount="5000" data-label="60 Days">
             <span class="plan-left">
               <span class="plan-radio"></span>
               <span class="plan-name">60 Days</span>
@@ -732,7 +771,7 @@
             <span class="plan-prices">Rp 5.000 • RM 1.50 • ¥2.30 • $0.35</span>
           </button>
 
-          <button type="button" class="plan-item" data-plan="120d" data-idr="Rp 7.000" data-label="120 Days">
+          <button type="button" class="plan-item" data-plan="120d" data-idr="Rp 7.000" data-amount="7000" data-label="120 Days">
             <span class="plan-left">
               <span class="plan-radio"></span>
               <span class="plan-name">120 Days</span>
@@ -740,7 +779,7 @@
             <span class="plan-prices">Rp 7.000 • RM 2.00 • ¥3.20 • $0.45</span>
           </button>
 
-          <button type="button" class="plan-item is-selected" data-plan="perm" data-idr="Rp 10.000" data-label="Permanent">
+          <button type="button" class="plan-item is-selected" data-plan="perm" data-idr="Rp 10.000" data-amount="10000" data-label="Permanent">
             <span class="plan-left">
               <span class="plan-radio"></span>
               <span class="plan-name">Permanent <span class="plan-tag">BEST VALUE</span></span>
@@ -767,11 +806,19 @@
             <span id="selectedPlanText">Plan: Permanent</span>
             <span id="selectedIdrText" class="qris-amount">Rp 10.000</span>
           </div>
-          <div class="qris-img-wrap">
-            <img src="/qris.jpg" alt="QRIS LUVIEENN STORE">
+          <div class="qris-custom">
+            <label for="customAmountInput">Custom amount <span>(optional, pay more if you like)</span></label>
+            <div class="qris-custom-row">
+              <span class="qris-custom-prefix">Rp</span>
+              <input type="text" id="customAmountInput" class="input-field" inputmode="numeric" autocomplete="off" value="10.000">
+            </div>
+            <p id="customAmountHint" class="qris-custom-hint">Minimum Rp 10.000 for Permanent.</p>
           </div>
-          <p class="qris-meta">Scan QRIS <strong>LUVIEENN STORE</strong> (DANA, GoPay, OVO, ShopeePay, Mobile Banking) for the exact amount shown above.</p>
-          <a href="/qris.jpg" download="QRIS-LuvHub-VIP.jpg" class="btn-secondary">Download QRIS Image</a>
+          <div class="qris-img-wrap">
+            <img id="qrisImg" src="/qris.jpg" alt="QRIS LUVIEENN STORE">
+          </div>
+          <p class="qris-meta">Scan QRIS <strong>LUVIEENN STORE</strong> (DANA, GoPay, OVO, ShopeePay, Mobile Banking). The amount is already filled in automatically, just confirm the payment.</p>
+          <a id="qrisDownload" href="/qris.jpg" download="QRIS-LuvHub-VIP.jpg" class="btn-secondary">Download QRIS Image</a>
         </div>
 
         <div id="paypalBox" class="paypal-box">
@@ -829,6 +876,7 @@
     </footer>
   </div>
 
+  <script src="/js/qrcode.min.js"></script>
   <script>
     (function () {
       const PAYPAL_URL = ''; // Add your PayPal.me link here when PayPal is ready
@@ -843,6 +891,10 @@
       const tabQris = document.getElementById('tabQris');
       const tabPaypal = document.getElementById('tabPaypal');
       const qrisBox = document.getElementById('qrisBox');
+      const qrisImg = document.getElementById('qrisImg');
+      const qrisDownload = document.getElementById('qrisDownload');
+      const customAmountInput = document.getElementById('customAmountInput');
+      const customAmountHint = document.getElementById('customAmountHint');
       const paypalBox = document.getElementById('paypalBox');
       const uploadZone = document.getElementById('uploadZone');
       const proofInput = document.getElementById('proofInput');
@@ -860,6 +912,9 @@
       let selectedPlan = 'perm';
       let selectedLabel = 'Permanent';
       let selectedIdr = 'Rp 10.000';
+      let planAmount = 10000;
+      let payAmount = 10000;
+      let customEdited = false;
       let paymentMethod = 'QRIS';
       let compressedProofDataUrl = '';
 
@@ -889,10 +944,100 @@
         formStatus.textContent = msg;
       }
 
+      // Static QRIS payload of LUVIEENN STORE (same data as the printed QRIS image).
+      // A dynamic QRIS is the same payload with the amount embedded, so buyers
+      // never type the amount themselves and cannot pay less than the plan price.
+      const QRIS_STATIC = '00020101021126610014COM.GO-JEK.WWW01189360091433707612230210G3707612230303UMI51440014ID.CO.QRIS.WWW0215ID10264963418390303UMI5204481453033605802ID5914LUVIEENN STORE6011PROBOLINGGO61056728262070703A0163049EB3';
+
+      function formatRupiah(amount) {
+        return 'Rp ' + amount.toLocaleString('id-ID');
+      }
+
+      function crc16(str) {
+        let crc = 0xFFFF;
+        for (let c = 0; c < str.length; c++) {
+          crc ^= str.charCodeAt(c) << 8;
+          for (let i = 0; i < 8; i++) {
+            crc = (crc & 0x8000) ? (crc << 1) ^ 0x1021 : crc << 1;
+          }
+        }
+        return (crc & 0xFFFF).toString(16).toUpperCase().padStart(4, '0');
+      }
+
+      function dynamicQris(amount) {
+        const nominal = String(amount);
+        const base = QRIS_STATIC.slice(0, -4).replace('010211', '010212');
+        const parts = base.split('5802ID');
+        const body = parts[0] + '54' + String(nominal.length).padStart(2, '0') + nominal + '5802ID' + parts[1];
+        return body + crc16(body);
+      }
+
+      function renderQris() {
+        try {
+          const qr = qrcode(0, 'M');
+          qr.addData(dynamicQris(payAmount));
+          qr.make();
+          const count = qr.getModuleCount();
+          const cell = 16;
+          const margin = cell * 4;
+          const size = count * cell + margin * 2;
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, size, size);
+          ctx.fillStyle = '#000000';
+          for (let row = 0; row < count; row++) {
+            for (let col = 0; col < count; col++) {
+              if (qr.isDark(row, col)) {
+                ctx.fillRect(margin + col * cell, margin + row * cell, cell, cell);
+              }
+            }
+          }
+          const dataUrl = canvas.toDataURL('image/png');
+          qrisImg.src = dataUrl;
+          qrisImg.alt = 'QRIS LUVIEENN STORE ' + formatRupiah(payAmount);
+          qrisDownload.href = dataUrl;
+          qrisDownload.download = 'QRIS-LuvHub-VIP-Rp' + payAmount + '.png';
+        } catch (_) {
+          // Keep the static QRIS poster as fallback if QR generation fails.
+        }
+      }
+
+      function setCustomHint(isError) {
+        customAmountHint.classList.toggle('is-error', !!isError);
+        customAmountHint.textContent = isError
+          ? 'Minimum ' + formatRupiah(planAmount) + ' for ' + selectedLabel + '. The QR still shows ' + formatRupiah(payAmount) + '.'
+          : 'Minimum ' + formatRupiah(planAmount) + ' for ' + selectedLabel + '.';
+      }
+
       function updatePlanSummary() {
         selectedPlanText.textContent = 'Plan: ' + selectedLabel;
-        selectedIdrText.textContent = selectedIdr;
+        selectedIdrText.textContent = formatRupiah(payAmount);
+        setCustomHint(false);
+        renderQris();
       }
+
+      customAmountInput.addEventListener('input', () => {
+        const digits = customAmountInput.value.replace(/[^\d]/g, '');
+        const amount = digits ? parseInt(digits, 10) : 0;
+        if (amount >= planAmount) {
+          payAmount = amount;
+          customEdited = amount > planAmount;
+          customAmountInput.value = amount.toLocaleString('id-ID');
+          selectedIdrText.textContent = formatRupiah(payAmount);
+          setCustomHint(false);
+          renderQris();
+        } else {
+          setCustomHint(true);
+        }
+      });
+
+      customAmountInput.addEventListener('blur', () => {
+        customAmountInput.value = payAmount.toLocaleString('id-ID');
+        setCustomHint(false);
+      });
 
       planButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -901,6 +1046,12 @@
           selectedPlan = btn.dataset.plan;
           selectedLabel = btn.dataset.label;
           selectedIdr = btn.dataset.idr;
+          planAmount = parseInt(btn.dataset.amount, 10);
+          if (!customEdited || payAmount < planAmount) {
+            payAmount = planAmount;
+            customEdited = false;
+            customAmountInput.value = payAmount.toLocaleString('id-ID');
+          }
           updatePlanSummary();
         });
       });
